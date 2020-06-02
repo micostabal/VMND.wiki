@@ -1,15 +1,15 @@
-Modules:
-## ConComp.py
+## Modules:
+# ConComp.py
 
-## Cuts.py
+# Cuts.py
 
-## Functions.py
+# Functions.py
 
-## Main.py
+# Main.py
 
-## Neighborhoods.py
+# Neighborhoods.py
 
-## Others.py
-## Test.py
-## VMNDproc.py
-## Visualizations.py
+# Others.py
+# Test.py
+# VMNDproc.py
+# Visualizations.py
