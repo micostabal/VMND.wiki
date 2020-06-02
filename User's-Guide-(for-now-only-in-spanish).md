@@ -17,8 +17,8 @@ Una vez definido el modelo, este debe ser escrito en formato ".mps" mediante el 
 1.2.- Definir Vecindades:
 La búsqueda local se realiza en base a fijar ciertas variables en cada una de las vecindades para cada una de las parametrizaciones. Para ésto se construyó la clase Neighborhoods, las cuales se hacen cargo tanto de guardar y cambiar los niveles de profundidad de estas como de importarlas, exportarlas o generarlas de manera aleatoria. Existen tres formas de establecer vecindades para un modelo.
 1.2.1.- Generarlas manualmente (recomendada): Consiste en generar un instancia de Neighborhoods (ver Documentación de Neighborhoods), donde el diccionario "outer" que hay que entregarle debe tener la siguiente forma (esto es código de python):
-    <code>outerExample = {\n
-        1: {\n
+    outerExample = {
+        1: {
             1 : ['var1', 'var2', 'var3'],
             2 : ['var4', 'var5', 'var6']
         },
@@ -26,7 +26,7 @@ La búsqueda local se realiza en base a fijar ciertas variables en cada una de l
         (0, 1) : ['var7', 'var8', 'var9'],
         (1, 2) : ['var10', 'var11', 'var12']
         }
-        }<\code>
+        }
 
     <html>
       <head>
