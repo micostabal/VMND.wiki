@@ -1,14 +1,14 @@
 Modules:
-1.- ConComp.py: This module contains two functions:
+## ConComp.py: This module contains two functions:
 	- graphMaker(list<tuple<int, int>> edges, int n): Given a list of tuple (of length two containing each of the graph edges) and the number of nodes, creates the incidence matrix.
 	- getSubsets(list<tuple<int, int>>, int): Returns a list of lists, each one representing the connected components of the graph that don't contain the zero vertex or the "depot". This is used to obtain how many cuts are needed in the B&C phase.
 	- MfComponents(list<tuple<int, int>>, int): Returns a list of lists, each one representing the connected components of the graph that don't contain the zero vertex or the "depot". This is used to obtain how many cuts are needed in the B&C phase, this function is differnet from getSubsets() since it return all connected compenents and uses the maximum flow algorithm to get connected components.
 
 There are a few example in the __min__.
 
-2.- Cuts.py: contains the Cut class and the function genSubTourLazy.
+## Cuts.py: contains the Cut class and the function genSubTourLazy.
 
-Cut:
+# Cut:
 Attributes:
 	- nonzero(dictionary<string : float>): Describes the nonzero coefficients that exist in a lazy constraint added by user.
 	- sense (string): can de '<=' or '==' or '>='.
@@ -24,7 +24,7 @@ genSubTourLazy((int) n, (int) H, (int) K) Returns a function that given a dictio
 
 ## Neighborhoods.py: This module contains the Neighborhoods class and several functions.
 
-Neighborhoods(class):
+Neighborhoods:
 Attributes:
 	- (int) lowest: Lowest possible neighborhood number.
 	- (int) highest: Highest possible neighborhood number.
