@@ -1,19 +1,19 @@
 # Modules:
 
-## ConComp.py
+## Connected Components(ConComp)
 
-## Cuts.py
+## Cuts
 
-## Functions.py
+## Functions
 
-## Main.py
+## Main
 
-## Neighborhoods.py
+## Neighborhoods
 
-## Others.py
+## Others
 
-## Test.py
+## Test
 
-## VMNDproc.py
+## VMNDproc
 
-## Visualizations.py
+## Visualizations
