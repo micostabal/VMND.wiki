@@ -18,12 +18,12 @@ Methods:
 
 genSubTourLazy((int) n, (int) H, (int) K) Returns a function that given a dictionary of the solution variables checks if satisfies the subtour elimination constraints of the routing variables.
 
-3.- Functions.py: ---- 0 ----
+## Functions.py:
 
-3.- Main.py: ---- 0 ----
+## Main.py:
 
-5.- Neighborhoods.py: This module contains the Neighborhoods class and several functions.
---
+## Neighborhoods.py: This module contains the Neighborhoods class and several functions.
+
 Neighborhoods(class):
 Attributes:
 	- (int) lowest: Lowest possible neighborhood number.
@@ -44,8 +44,7 @@ importNeighborhood((string) path): Return a Neighborhoods instance of the .txt f
 loadMPS((string)path) Returns the gurobi model of the path.
 
 
-7.- Test.py: ---- 0 ----
+## Test.py:
+## VMNDproc.py:
 
-8.- VMNDproc.py: ---- 0 ----
-
-9.- Visualizations.py: ---- 0 ----
+## Visualizations.py:
