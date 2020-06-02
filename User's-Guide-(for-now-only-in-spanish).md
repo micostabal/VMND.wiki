@@ -17,17 +17,16 @@ Una vez definido el modelo, este debe ser escrito en formato ".mps" mediante el 
 1.2.- Definir Vecindades:
 La búsqueda local se realiza en base a fijar ciertas variables en cada una de las vecindades para cada una de las parametrizaciones. Para ésto se construyó la clase Neighborhoods, las cuales se hacen cargo tanto de guardar y cambiar los niveles de profundidad de estas como de importarlas, exportarlas o generarlas de manera aleatoria. Existen tres formas de establecer vecindades para un modelo.
 1.2.1.- Generarlas manualmente (recomendada): Consiste en generar un instancia de Neighborhoods (ver Documentación de Neighborhoods), donde el diccionario "outer" que hay que entregarle debe tener la siguiente forma (esto es código de python):
-'''outerExample = {
-1: {
->>1 : ['var1', 'var2', 'var3'],
->>2 : ['var4', 'var5', 'var6']
-},
-2: {
->>(0, 1) : ['var7', 'var8', 'var9'],
->>(1, 2) : ['var10', 'var11', 'var12']
-}
-} <´´´
-
+    '''outerExample = {
+        1: {
+            1 : ['var1', 'var2', 'var3'],
+            2 : ['var4', 'var5', 'var6']
+        },
+        2: {
+        (0, 1) : ['var7', 'var8', 'var9'],
+        (1, 2) : ['var10', 'var11', 'var12']
+        }
+        } <´´´
 
 Acá se pueden ver dos vecindades (numeradas desde el 1 hasta el 2), las cuales siempre deben ser enteros sucesivos (si falta un entero hay error). Por otro lado, en cada una de esas vecindades hay otro diccionario el cual tiene las parametrizaciones de cada una de las vecindades. Cada una de las parametrizaciones puede tener cualquier nombre (no hay un tipo asociado, como en el caso de las vecindades, en el ejemplo se puede ver tanto 1 o 2 (int) como (0, 1) o (1, 2) (tuplas) ), y tienen como valor una lista de las variables del modelo que se tienen que fijar. Como se dijo antes estas variables tienen formato string y deben haber estado en el archivo ".mps" del modelo. El solver se diseñó para poder prever ese tipo de errores, así que si llega a haber una variable en la vecindad que no esta en el modelo, el error es notificado debidamente y no comienza la ejecución del algoritmo VMND.
 
