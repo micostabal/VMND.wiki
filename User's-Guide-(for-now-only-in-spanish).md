@@ -28,6 +28,11 @@ La búsqueda local se realiza en base a fijar ciertas variables en cada una de l
         }
         }<\code>
 
+    <html>
+      <head>
+      </head>
+    </html>
+
 Acá se pueden ver dos vecindades (numeradas desde el 1 hasta el 2), las cuales siempre deben ser enteros sucesivos (si falta un entero hay error). Por otro lado, en cada una de esas vecindades hay otro diccionario el cual tiene las parametrizaciones de cada una de las vecindades. Cada una de las parametrizaciones puede tener cualquier nombre (no hay un tipo asociado, como en el caso de las vecindades, en el ejemplo se puede ver tanto 1 o 2 (int) como (0, 1) o (1, 2) (tuplas) ), y tienen como valor una lista de las variables del modelo que se tienen que fijar. Como se dijo antes estas variables tienen formato string y deben haber estado en el archivo ".mps" del modelo. El solver se diseñó para poder prever ese tipo de errores, así que si llega a haber una variable en la vecindad que no esta en el modelo, el error es notificado debidamente y no comienza la ejecución del algoritmo VMND.
 
 1.2.2.- Importarlas desde un archivo .txt (poco recomendado): El archivo format.txt ubicado en la carpeta Neighborhoods contiene en formato que tienen estas para ser importadas por este tipo de archivos.
