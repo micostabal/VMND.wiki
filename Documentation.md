@@ -18,16 +18,13 @@ This module contains the class <code>Cut</code> and a few other functions involv
   * nonzero: Describes the nonzero coefficients that exist in a lazy constraint added by user. It should be a dictionary whose keys are the model variables defined in the .mps file and the values are the nonzero coefficients from the constraint.
   * sense: can de '<=' or '==' or '>='.
   * rhs: Float or int, is the right hand side of the constraint.
-
 <br>
-
 **Methods**
   * 2.1 __str__: Prints in console the constraint.
+<br>
+The following functions are used to generate lazy constraints to the problems in the Instances folder.
 
-
-
-
-genSubTourLazy((int) n, (int) H, (int) K) Returns a function that given a dictionary of the solution variables checks if satisfies the subtour elimination constraints of the routing variables.
+1. <code>genSubTourLazy</code> Returns a function that given a dictionary of the solution variables checks if satisfies the subtour elimination constraints of the routing variables. The inputs are the number <code>n</code> of nodes (or retailers), the number of periods <code>H</code> and the number of vehicles <code>K</code>.
 
 ## Functions
 
