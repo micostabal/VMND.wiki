@@ -48,7 +48,15 @@ genSubTourLazy((int) n, (int) H, (int) K) Returns a function that given a dictio
 
 ## VMNDproc
 
-
+This module contains the implementations of the heuristic.
+1. <code>checkVariables</code>: 
+2. <code>SubtourElimCallback</code>: 
+3. <code>VMNDCallback</code>: 
+4. <code>localSearch</code>: 
+5. <code>solver</code>: 
+6. <code>creator</code>: 
+7. <code>runSeveral</code>: 
+8. <code>compareGaps</code>: 
 
 ## Visualizations
 
