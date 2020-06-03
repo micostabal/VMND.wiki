@@ -1,12 +1,12 @@
-Manual de Utilización "VMND Module"
+VMND Module: User's Guide
 
-Esta librería tiene por objetivo implementar la heurística VMND según el trabajo de Larraín et al. 2017 a un MIP arbitrario. La combinación entre local search y B&C puede ser sumamente útil para reducr los tiempos de ejecución.
+The main purpose of this library is to provide an implementation of the VMND (Variable MIP neighborhood descent) according to the work of Larraín et al. 2017 to an arbitrary MIP instance. The combination between Local Search and Branch and Cut (B&C) is proven to be very powerful to reduce execution times.
 
-Ejecutar de buena forma esta librería es muy sencillo, se requieren tres inputs:
-1.- Definir el modelo y escribirlo en formato ".mps" (se puede hacer con gurobi).
-2.- Definir una función separadora.
-3.- Definir las variables que se fijan en cada vecindad.
-Cada uno de estos pasos se explican en detalle en la siguiente documentación.
+To succesfully run this heuristic you only need three inputs:
+1.- Write model in ".mps" format (gurobi does this easily too).
+2.- Define a separation function.
+3.- Define the variables to be fixed in each of the neighborhoods.
+Each of the previous steps are explained in detail in the following document.
 
 Pasos:
 1.- Definir Inputs
