@@ -14,7 +14,9 @@ This module contains the class <code>Cut</code> and a few other functions involv
 
 <br>
 
-***Cut*** Class: Handles lazy constraint passing.
+### Cut Class: Handles lazy constraint passing.
+
+
 **Attributes**
   * nonzero: Describes the nonzero coefficients that exist in a lazy constraint added by user. It should be a dictionary whose keys are the model variables defined in the .mps file and the values are the nonzero coefficients from the constraint.
   * sense: can de '<=' or '==' or '>='.
