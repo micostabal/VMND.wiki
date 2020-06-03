@@ -11,8 +11,8 @@ There are a few examples of their usage in the __init__.
 
 ## Cuts
 This module contains the class <code>Cut</code> and a few other functions involving Lazy constraint creation.
-
 <br>
+
 ### Cut Class: Handles lazy constraint passing.
 
 
