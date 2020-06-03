@@ -40,7 +40,7 @@ Not an important module. The first function is <code>powerset</code> which gener
 
 ## Main
 
-Contains just an example of the usage of the VMND heuristic on an IRP instance. To successfully run this module, instances of IRP must be loaded from [OS Brescia](http://or-brescia.unibs.it/instances) IRP instance library and put in the folder DATFiles, sonce the format of those files is .dat .
+Contains just an example of the usage of the VMND heuristic on an IRP instance. To successfully run this module, instances of IRP must be loaded from [OS Brescia](http://or-brescia.unibs.it/instances) IRP instance library and put in the folder DATFiles, since the format of those files is .dat .
 
 ## Neighborhoods
 
@@ -48,7 +48,7 @@ Contains just an example of the usage of the VMND heuristic on an IRP instance. 
 
 ## Others
 
-
+Contains the function <code>loadMPS</code>, which accepts as input a string containing the path of the mps file. This function was required since some constraints or bounds can be modified to be used by Gurobi. For example, integer variables from the mps model that are bounded in [0, 1] are declared as GRB.BINARY in the gurobi model.
 
 ## Test
 
