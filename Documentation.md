@@ -111,14 +111,14 @@ This module contains the implementations of the heuristic. The termination *proc
   * <code>localSearch</code>: 
   * <code>solver</code>: It executes the heuristic for a given input model in mps format, its neighborhoods and the separation function. The inputs are the followiing:
 
-    * path : The path where the mps mdoel is located.
-    * addLazy : Indicates whether the user will add a separation function to add additional constraints.
-    * funLazy : The separation function to be used, if previous argument <code>addLazy</code> is True. 
-    * importNeighborhoods : Indicates whether the user will his own neighborhoods or not.
-    * importedNeighborhoods : The neighborhoods to be used, if previous argument <code>importNeighborhoods</code> is True.
-    * funTest : A function used to corroborate that output valriables meet the expecteed results, in most cases to check subtour errors.
-    * callback : The heuristic which is to be used. For VMND heuristic use 'vmnd'. For any other input string pure B&C will be used. 
-    * verbose : If true, prints in console the local search and branch and cut log.
+    * <code>path</code> : The path where the mps mdoel is located.
+    * <code>addLazy</code> : Indicates whether the user will add a separation function to add additional constraints.
+    * <code>funLazy</code> : The separation function to be used, if previous argument <code>addLazy</code> is True. 
+    * <code>importNeighborhoods</code> : Indicates whether the user will his own neighborhoods or not.
+    * <code>importedNeighborhoods</code> : The neighborhoods to be used, if previous argument <code>importNeighborhoods</code> is True.
+    * <code>funTest</code> : A function used to corroborate that output valriables meet the expecteed results, in most cases to check subtour errors.
+    * <code>callback</code> : The heuristic which is to be used. For VMND heuristic use 'vmnd'. For any other input string pure B&C will be used. 
+    * <code>verbose</code> : If true, prints in console the local search and branch and cut log.
 
   * <code>creator</code>: Loads model from given path.
   * <code>runSeveral</code>: This function is used to run several Archetti et al. instances writing a log in VMNDresults.txt.
