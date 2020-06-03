@@ -18,6 +18,9 @@ This module contains the class <code>Cut</code> and a few other functions involv
   * nonzero: Describes the nonzero coefficients that exist in a lazy constraint added by user. It should be a dictionary whose keys are the model variables defined in the .mps file and the values are the nonzero coefficients from the constraint.
   * sense: can de '<=' or '==' or '>='.
   * rhs: Float or int, is the right hand side of the constraint.
+
+<br>
+
 **Methods**
   * 2.1 __str__: Prints in console the constraint.
 
