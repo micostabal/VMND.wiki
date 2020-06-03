@@ -88,14 +88,14 @@ This module is still being constructed, it has a <code>unittest</code> for the c
 
 This module contains the implementations of the heuristic. The termination *proc* indicates this is a *procedural* version of this code. Another OOP version was also developed and a proper comparison of the execution times will soon be made in order to discard a significant worse version.
 
-1. <code>checkVariables</code>: 
-2. <code>SubtourElimCallback</code>: 
-3. <code>VMNDCallback</code>: 
-4. <code>localSearch</code>: 
-5. <code>solver</code>: 
-6. <code>creator</code>: 
-7. <code>runSeveral</code>: 
-8. <code>compareGaps</code>: 
+  * <code>checkVariables</code>: Internal usage. Checks whether all variables in the neighborhoods belong to the loaded mps model.
+  * <code>SubtourElimCallback</code>: This is a classic Gurobi subtour elimination Callback. This version includes the separation procedure given by the user through the lazy constraint function.
+  * <code>VMNDCallback</code>: 
+  * <code>localSearch</code>: 
+  * <code>solver</code>: 
+  * <code>creator</code>: Loads model from given path.
+  * <code>runSeveral</code>: This function is used to run several Archetti et al. instances writing a log in VMNDresults.txt.
+  * <code>compareGaps</code>: This function is not yet ready. Its purpose is to plot and save the perfomance (MIPGap vs time) of both pure B&C and VMND.
 
 ## Visualizations
 
