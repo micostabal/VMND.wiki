@@ -17,14 +17,12 @@ Steps:
 1.- Definir Inputs
 
 <br>
-  1.1.- Definir Modelo:
+  * 1.1.-<p> Definir Modelo:
 Se necesita primero definir una instancia Model() de gurobipy la cual tenga incorporadas todas las variables, restricciones(salvo las Lazy Constraints) y función objetivo.
 Es de suma importancia definir las variables con nombres de tipo string (y buenos nombres), ya que estos nombres serán guardados en el archivo ".mps" y a partir de estos nombres las vecindades y las funciones de agregación de cortes (separación) podrán acceder a estas variables. Se recomienda tener una lista a mano de los nombres de estas variables.
-Una vez definido el modelo, este debe ser escrito en formato ".mps" mediante el método de gurobi ".write(path)", donde path es la dirección de la carpeta en donde se guardará este archivo.
-
-<br>
-  1.2.- Definir Vecindades:
-La búsqueda local se realiza en base a fijar ciertas variables en cada una de las vecindades para cada una de las parametrizaciones. Para ésto se construyó la clase Neighborhoods, las cuales se hacen cargo tanto de guardar y cambiar los niveles de profundidad de estas como de importarlas, exportarlas o generarlas de manera aleatoria. Existen tres formas de establecer vecindades para un modelo.
+Una vez definido el modelo, este debe ser escrito en formato ".mps" mediante el método de gurobi ".write(path)", donde path es la dirección de la carpeta en donde se guardará este archivo.</p>
+  *1.2.-<p> Definir Vecindades:
+La búsqueda local se realiza en base a fijar ciertas variables en cada una de las vecindades para cada una de las parametrizaciones. Para ésto se construyó la clase Neighborhoods, las cuales se hacen cargo tanto de guardar y cambiar los niveles de profundidad de estas como de importarlas, exportarlas o generarlas de manera aleatoria. Existen tres formas de establecer vecindades para un modelo.</p>
 
 <br>
   1.2.1.- Generarlas manualmente (recomendada): Consiste en generar un instancia de Neighborhoods (ver Documentación de Neighborhoods), donde el diccionario "outer" que hay que entregarle debe tener la siguiente forma (esto es código de python):
