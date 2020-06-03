@@ -22,7 +22,7 @@ This module contains the class <code>Cut</code> and a few other functions involv
 <br>
 
 **Methods**
-  * 2.1 __str__: Prints in console the constraint.
+  * __str__ : Prints in console the constraint.
 
 <br>
 
@@ -36,7 +36,7 @@ The following functions are used to generate lazy constraints to the problems in
 
 ## Functions
 
-
+Not an important module. The first function is <code>powerset</code> which generates a list of all subsets contained in a sequence, was previously used as an option to generate all posible cuts. The rest of the functions are <code>transformKey</code>, <code>IRPCStransformKey</code>, <code>keyOpVRP</code>, <code>keyOpTSP</code>, which transform the string keys of each problem to a tuple consisting of the the variable name (<code>y</code>, <code>x</code> or <code>z</code>) and the subindexes as integers.
 
 ## Main
 
