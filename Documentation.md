@@ -60,6 +60,8 @@ This module contains the Neighborhood class, which handles the changes and notif
 
 <br>
 The <code>neighborhoods</code> attribute requires an additional explanation (see example below). Each of the keys of this dictionary are the neighborhood numbers, they need to be consecutive integers, otherwise an error occurs. In each of the values of this dictionary there is another dictionary, containing as keys the parametrizations of each of the neighborhoods. Notice that in the example below, the keys of the parametrizations need not to be integers (in the second neighborhood the keys are are tuples), it suffices to be hashable. The value asociated to each parametrization is supposed to be a list of strings, each one representing the varaible that is fixed in each parametrization. 
+
+
 ```
 outerExample = {
 1: {
