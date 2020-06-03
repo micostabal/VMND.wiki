@@ -3,11 +3,14 @@ VMND Module: User's Guide
 The main purpose of this library is to provide an implementation of the VMND (Variable MIP neighborhood descent) according to the work of Larraín et al. 2017 to an arbitrary MIP instance. The combination between Local Search and Branch and Cut (B&C) is proven to be very powerful to reduce execution times.
 
 To succesfully run this heuristic you only need three inputs:
-1.- Write model in ".mps" format (gurobi does this easily too).
-2.- Define a separation function.
-3.- Define the variables to be fixed in each of the neighborhoods.
+  1. Write model in ".mps" format (gurobi does this easily too).
+  2. Define a separation function.
+  3. Define the variables to be fixed in each of the neighborhoods.
+
+<br>
 Each of the previous steps are explained in detail in the following document.
 
+<br>
 Pasos:
 1.- Definir Inputs
 1.1.- Definir Modelo:
