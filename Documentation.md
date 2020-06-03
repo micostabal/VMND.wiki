@@ -52,24 +52,25 @@ This module contains the Neighborhood class, which handles the changes and notif
 
 
 **Attributes**
-  * lowest: Lowest possible neighborhood number.
-  * highest: Highest possible neighborhood number.
-  * depth: Current depth of the local search phase.
-  * keysList: List containing the model variable's names.
-  * neighborhoods: Description of the instance neighborhoods, parametrizations and fixed varaibles.
+  * <code>lowest</code>: Lowest possible neighborhood number.
+  * <code>highest</code>: Highest possible neighborhood number.
+  * <code>depth</code>: Current depth of the local search phase.
+  * <code>keysList</code>: List containing the model variable's names.
+  * <code>neighborhoods</code>: Description of the instance neighborhoods, parametrizations and fixed varaibles. This argument can be passed as the <code>outerNeighborhood</code> parameter.
 
 <br>
 
 **Methods**
-  * depth : getter and setter methods.
-  * canTncNeigh : Returns boolean indicating whether neighborhood can be increased.
-  * resetDepth : changes current depth to the lowest possible, printing a reset message on console.
-  * createRandomNeighborhoods : Sets neighborhoods randomly, according to input <code>keysList</code>.
-  * importNeighborhood: Sets neighborhoods according to outer dictionary given.
-  * exportNeighborhood: Writes current neighborhood in a .txt file (the format is also explained in the other page of the wiki).
+  * <code>depth</code> : getter and setter methods.
+  * <code>canTncNeigh</code> : Returns boolean indicating whether neighborhood can be increased.
+  * <code>resetDepth</code> : changes current depth to the lowest possible, printing a reset message on console.
+  * <code>createRandomNeighborhoods</code> : Sets neighborhoods randomly, according to input <code>keysList</code>.
+  * <code>importNeighborhood</code>: Sets neighborhoods according to outer dictionary given.
+  * <code>exportNeighborhood</code>: Writes current neighborhood in a .txt file (the format is also explained in the other page of the wiki).
+
 
 <br>
-
+Also this three functions help to build the outer 
 
 ## Others
 
