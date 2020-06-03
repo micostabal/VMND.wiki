@@ -70,7 +70,11 @@ This module contains the Neighborhood class, which handles the changes and notif
 
 
 <br>
-Also this three functions help to build the outer 
+Also this three functions help to build the <code>outerNeighborhoods</code> parameter.
+
+  * <code>importNeighborhoods</code> : Imports neighborhoods from a txt file.
+  * <code>genIRPNeighborhoods</code> : Builds the <code>outerNeighborhoods</code> parameter for an IRP instance, provided  the number of nodes <code>n</code>, the number of periods <code>H</code> and the number of vehicles <code>K</code> are given.
+  * <code>genIRPNeighborhoods</code> : Builds the <code>outerNeighborhoods</code> parameter for an IRP instance, provided  the number of nodes <code>n</code>, the number of periods <code>H</code> and the number of vehicles <code>K</code> are given, this time with a string key format.
 
 ## Others
 
