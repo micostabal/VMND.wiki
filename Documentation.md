@@ -28,7 +28,11 @@ This module contains the class <code>Cut</code> and a few other functions involv
 
 The following functions are used to generate lazy constraints to the problems in the Instances folder.
 <br>
-1. <code>genSubTourLazy</code> Returns a function that given a dictionary of the solution variables checks if satisfies the subtour elimination constraints of the routing variables. The inputs are the number <code>n</code> of nodes (or retailers), the number of periods <code>H</code> and the number of vehicles <code>K</code>.
+1. <code>genSubTourLazy</code>: Returns a function that given a dictionary of the solution variables checks if satisfies the subtour elimination constraints of the routing variables. The inputs are the number <code>n</code> of nodes (or retailers), the number of periods <code>H</code> and the number of vehicles <code>K</code>. The arguments <code>mainStVarName</code> and <code>secondStVarName</code> are used to declarate the name that the subtour and visit variables have in the model (for example in IRPCS subtour variables are <code>x</code> and visit varaibles are <code>y</code>).
+
+2. <code>SubtourElim</code>: Is the classic Gurobi Callback function used to add Lazy Constraints.
+
+3. <code>getCheckSubtour</code>: Has the same arguments as <code>genSubTourLazy</code>, it checks for extra connected components and return True or False, printing existing subtour. The purpose of this function is checking.
 
 ## Functions
 
