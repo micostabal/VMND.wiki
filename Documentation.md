@@ -11,12 +11,15 @@ There are a few examples of their usage in the __init__.
 
 ## Cuts
 This module contains the class <code>Cut</code> and a few other functions involving Lazy constraint creation.
-<br>
-<code>Cut</code>
+
+
+<code>Cut</code>: Handles lazy constraint passing from the user.
+
+
     Attributes:
         1. nonzero: Describes the nonzero coefficients that exist in a lazy constraint added by user. It should be a dictionary whose keys are the model variables defined in the .mps file and the values are the nonzero coefficients from the constraint.
 	2. sense: can de '<=' or '==' or '>='.
-	3. rhs (float) the right hand side of the constraint.
+	3. rhs: Float or int, is the right hand side of the constraint.
 Methods:
 	- __str__(void): prints in console the constraint.
 
