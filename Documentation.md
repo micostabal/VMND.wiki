@@ -82,11 +82,12 @@ Contains the function <code>loadMPS</code>, which accepts as input a string cont
 
 ## Test
 
-This module is still being constructed, it has a unittest for the correctness of subtour elimination of the IRP instance.
+This module is still being constructed, it has a <code>unittest</code> for the correctness of subtour elimination of the IRP instance.
 
 ## VMNDproc
 
-This module contains the implementations of the heuristic.
+This module contains the implementations of the heuristic. The termination *proc* indicates this is a *procedural* version of this code. Another OOP version was also developed and a proper comparison of the execution times will soon be made in order to discard a significant worse version.
+
 1. <code>checkVariables</code>: 
 2. <code>SubtourElimCallback</code>: 
 3. <code>VMNDCallback</code>: 
