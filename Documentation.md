@@ -15,11 +15,11 @@ This module contains the class <code>Cut</code> and a few other functions involv
 
 ### <code>Cut</code> Class: Handles lazy constraint passing from the user.
 
-* 1. Attributes
-** 1.1 nonzero: Describes the nonzero coefficients that exist in a lazy constraint added by user. It should be a dictionary whose keys are the model variables defined in the .mps file and the values are the nonzero coefficients from the constraint.
-**1.2. sense: can de '<=' or '==' or '>='.
-**1.3. rhs: Float or int, is the right hand side of the constraint.
-*2. Methods:
+> 1. Attributes
+>> 1.1 nonzero: Describes the nonzero coefficients that exist in a lazy constraint added by user. It should be a dictionary whose keys are the model variables defined in the .mps file and the values are the nonzero coefficients from the constraint.
+>>1.2. sense: can de '<=' or '==' or '>='.
+>>1.3. rhs: Float or int, is the right hand side of the constraint.
+>2. Methods:
         2.1 __str__: Prints in console the constraint.
 
 
