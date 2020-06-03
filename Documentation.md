@@ -45,7 +45,30 @@ Not an important module. The first function is <code>powerset</code> which gener
 Contains just an example of the usage of the VMND heuristic on an IRP instance. To successfully run this module, instances of IRP must be loaded from [OS Brescia](http://or-brescia.unibs.it/instances) IRP instance library and put in the folder DATFiles, since the format of those files is .dat .
 
 ## Neighborhoods
+This module contains the Neighborhood class, which handles the changes and notifications, import and export of local depth searches.
+<br>
 
+### Neighborhood Class: 
+
+
+**Attributes**
+  * lowest: Lowest possible neighborhood number.
+  * highest: Highest possible neighborhood number.
+  * depth: Current depth of the local search phase.
+  * keysList: List containing the model variable's names.
+  * neighborhoods: Description of the instance neighborhoods, parametrizations and fixed varaibles.
+
+<br>
+
+**Methods**
+  * depth : getter and setter methods.
+  * canTncNeigh : Returns boolean indicating whether neighborhood can be increased.
+  * resetDepth : changes current depth to the lowest possible, printing a reset message on console.
+  * createRandomNeighborhoods : Sets neighborhoods randomly, according to input <code>keysList</code>.
+  * importNeighborhood: Sets neighborhoods according to outer dictionary given.
+  * exportNeighborhood: Writes current neighborhood in a .txt file (the format is also explained in the other page of the wiki).
+
+<br>
 
 
 ## Others
