@@ -107,11 +107,16 @@ This module contains the implementations of the heuristic. The termination *proc
 
   * <code>checkVariables</code>: Internal usage. Checks whether all variables in the neighborhoods belong to the loaded mps model.
   * <code>SubtourElimCallback</code>: This is a classic Gurobi subtour elimination Callback. This version includes the separation procedure given by the user through the lazy constraint function. The solver function uses this very callback if set for.
-  * <code>VMNDCallback</code>: 
-  * <code>localSearch</code>: 
+  * <code>VMNDCallback</code>: As every valid Gurobi Callback, the arguments of this function are <code>model</code> and <code>where</code>. This callback can be divided into 5 <code>if</code> sentences:
+    * If we find ourselves in a MIPSOL: Add new Lazy Constraints if detected. And also update parameters in case a first integer solution is found.
+    * Otherwise if the Callback event is MIPNODE and we have found an improved solution through the local search procedure, we set the solution as a heuristic.
+    * If the time already spent of B&C is less than the maximum set by the <code>alpha</code> parameter and a new incumbent solution is found, some parameters are changed in order to restrict B&C time.
+    * If B&C time is already over, local search is performed, several parameters are updated and B&C resumes with the possibly improved solution.
+    * Finally, the program checks for lazy constraint violations and adds them again.
+  * <code>localSearch</code>: The input of this function is a gurobipy. <code>Model()</code> object. It modifies internally the attributes of the model accoriding to the result of the local search problems. The local search model is loaded from the .mps file and the lazy constraints are added inmediatly. Afterwards, the variables are fixed iteratively by adding constraints to each variable. Finally, the improved solutions if found are stored in an internal parameter of the model.
   * <code>solver</code>: It executes the heuristic for a given input model in mps format, its neighborhoods and the separation function. The inputs are the followiing:
 
-    * <code>path</code> : The path where the mps mdoel is located.
+    * <code>path</code> : The path where the mps model is located.
     * <code>addLazy</code> : Indicates whether the user will add a separation function to add additional constraints.
     * <code>funLazy</code> : The separation function to be used, if previous argument <code>addLazy</code> is True. 
     * <code>importNeighborhoods</code> : Indicates whether the user will his own neighborhoods or not.
