@@ -70,15 +70,15 @@ MyCut = Cut(
 2.- __Ejecute Model__:
 
 The execution of the VMND heuristic can be done only in certain places of the folder (In the folder __Instances__, in __Main.py__ or in __VMNDproc.py__) as long as you import correctly the **solver** function from the __VMNDproc.py__ file. To successfully run this procedure you must first set a few additional parameters:
-  1. **path**: The path that leads to the .mps file described above.
-  2. **addLazy**: Boolean, indicated whether lazy constraints will be added during B&C.
-  3. **funLazy**: The separation function described above. Only called if the previous argument <code>addLazy</code> is true.
-  4. **importNeighborhoods**: Boolean, if false the neighborhoods will be randomly generated, otherwise the user must provide them.
-  5. **importedNeighborhoods**: A __Neighborhoods__ object, if the <code>importNeighborhoods</code> is true it declares this argument as the neighborhoods used for local search.
-  6. **funTest**: Function used to test the ouput variables or to see the output. The input of this function must be a dictionary with the variable names as keys. It can be None and no final checking procedure will be done.
-  7. **alpha**: Ratio between the time spent in B&C and Local Search phase (it is recomended 2 or 1, see Larraín et al. 2017 to see more values).
-  8. **callback**: 'vmnd' to execute VMND heuristic, for any other string value, the __solver__ function executes pure branch and cut.
-  9. **verbose**: True if you want to see detailed console log of the B&C and Local Search Phase.
+  1. <code>path</code>: The path that leads to the .mps file described above.
+  2. <code>addLazy</code>: Boolean, indicated whether lazy constraints will be added during B&C.
+  3. <code>funLazy</code>: The separation function described above. Only called if the previous argument <code>addLazy</code> is true.
+  4. <code>importNeighborhoods</code>: Boolean, if false the neighborhoods will be randomly generated, otherwise the user must provide them.
+  5. <code>importedNeighborhoods</code>: A __Neighborhoods__ object, if the <code>importNeighborhoods</code> is true it declares this argument as the neighborhoods used for local search.
+  6. <code>funTest</code>: Function used to test the ouput variables or to see the output. The input of this function must be a dictionary with the variable names as keys. It can be None and no final checking procedure will be done.
+  7. <code>alpha</code>: Ratio between the time spent in B&C and Local Search phase (it is recomended 2 or 1, see Larraín et al. 2017 to see more values).
+  8. <code>callback</code>: 'vmnd' to execute VMND heuristic, for any other string value, the __solver__ function executes pure branch and cut.
+  9. <code>verbose</code>: True if you want to see detailed console log of the B&C and Local Search Phase.
 
 3.- __Analize and Visualize results__:
 
