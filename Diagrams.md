@@ -5,8 +5,9 @@ The following diagram explains the way the principal Gurobi Callback function wa
 <p>VMNDCallback</p>
 </div>
 
-
-
 The Local Search procedure has a diagram of its own as well:
 
-![Local Search Diagram](Diagrams/LocalSearch.png)
+<div align="center">
+<img src=Diagrams/LocalSearch.png >
+<p>Local Search Diagram</p>
+</div>
