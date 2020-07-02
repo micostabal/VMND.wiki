@@ -20,30 +20,71 @@ First you need to define a Gurobipy Model() instance, with all the variables, co
 It is very important to define each model variable with a good name because in order to add lazy constraints and to declare neighborhoods you will access the variables through them. It is recomended to have a list with all model's names.
 Once you define the model, you can use the gurobipy function <code>model.write(path)</code> to create a .mps file with it.
 
-&nbsp;&nbsp;__1.2.-Define Neighborhoods__:
-Lcoal search is done by fixing some variables to their last MIP node value. To correctly handle this process the Neighborhood class was created, it handles the saving of the current depth, change it, import neighborhoods, export them as well as randomly generate them. There are three ways to declare neighborhoods for a current model.
+&nbsp;&nbsp;__1.2.-Define Neighborhoods__
+
+Local search is done by fixing some variables to their last MIP node value. To correctly handle this process the Neighborhood class was created, it handles the saving of the current depth, changes in it, importing neighborhoods, export them  and finally randomly generating them. There are four ways to declare neighborhoods for a current model.
 
 &nbsp;&nbsp;&nbsp;&nbsp; __1.2.1. Manually Generate them(recomended)__: Consists of generating an instance of Neighborhoods (see Neighborhoods in Documentation), where the parameter "outerNeighborhoods" has to follow this structure (see the following python code):
 
-
 ```
-outerExample = {
+outer1Example = {
 1: {
     1 : ['var1', 'var2', 'var3'],
     2 : ['var4', 'var5', 'var6']
 },
 2: {
     (0, 1) : ['var7', 'var8', 'var9'],
-    (1, 2) : ['var10', 'var11', 'var12']
+    (0, 2) : ['var10', 'var11', 'var12']
    }
 }
 ```
 
-Here we can see two neighborhoods(numbered from 1 to 2), which must be denoted always as consecutive integers (if there is one missing an error will occur). Also, in each of these neighborhoods we shall find another dictionary whose keys are the neighborhood's parameterizations and whose values are a list of the variable names fixed in that parameterization. As we explain in the Documentation, it suffices for a parameterizaion's name to be hashable (as we see integers 1, 2 and a tuples (1, 2) and (0, 1) ), it is not as strict as in case of the neighborhoods. Of course variable names are to be the same as in the .mps file (and be of string format). The solver is design to foresee when neighborhood variables do not belong to model's, that error will be notified and the execution won't start.<br>
+Here we can see two neighborhoods(numbered from 1 to 2), which must be denoted always as consecutive integers (if there is one missing an error will occur). Also, in each of these neighborhoods we shall find another dictionary whose keys are the neighborhood's parameterizations and whose values are a list of the variable names fixed in that parameterization. As we explain in the Documentation, it suffices for a parameterizaion's name to be hashable (as we see integers 1, 2 and a tuples (0, 1) and (0, 2) ), it is not as strict as in case of the neighborhoods. Of course variable names are to be the same as in the .mps file (and be of string format). The solver is design to foresee when neighborhood variables do not belong to model's, that error will be notified and the execution won't start.
+
+The previous way of setting neighborhoods consists of declaring extensively all the variables that are to be fixed in each parametrization. This approach can be memory and resource consuming and that can impact negatively the performance of local search. Because of this problem, a different approach using functions can be used. For this, three inputs shall be needed. First, a list (or tuple) of the "key variables" is needed, these are, all the variables that will be fixed in some parameterization of some neighborhood. An example of this list is the following:
+```
+keysList = ('y_0', 'y_1', 'y_2', ..., 'y_99')
+```
+Also, the architecture of the neighborhoods and parameterizations is also to be provided, this time through the <code>outerNeighborhoods</code> input (see this on the documentation of the class). This time, the value of the dictionary of the neighborhoods is not another dictionary, but a tuple or list containing the parameterizations of each neighborhood (as it is defined in the example down below). 
+
+```
+outer2Example = {
+1: {
+    (1, 2)
+},
+2: {
+    ((0, 1), (1, 2))
+   }
+}
+```
+Finally the argument <code>useFunction</code> must be set true and the function must be provided. This function (an example <code>funNbhs</code> can be seen below) has three arguments: <code>varName</code>, <code>depth</code> and <code>param</code>, These are the variable name, the current neighborhood and the parameterization respectively. The output of this function is a boolean (which fixes the variable in (depth, param) if is <code>True</code>). The following python code shows an example on how to build this function:
+
+```
+def funNbhs(varName, depth, param):
+    prefix, number = varName.split('_')
+    if depth == 1:
+        if param == 1:
+            if int(number) <= 49:
+                return False
+            else:
+                return True
+        elif param == 2:
+            if int(number) > 49:
+                return False
+            else:
+                return True
+    elif depth == 2:
+        ...
+    return True
+```
+Here it can be seen how the function retrieves the variable's name or prefix "y" with the number from 0 to 99 like the elements of <code>keysList</code>. We can also observe how in the first neighborhood and first parameterization the first 50 "y" variables are fixed and in the second parameterization the second 50 variables are fixed.
 
 &nbsp;&nbsp;&nbsp;&nbsp;    __1.2.2.- Import them from a .txt file__: The Neighborhood's format page of the documentation contains the detailed information regarding how this txt file should be constructed.<br>
-&nbsp;&nbsp;&nbsp;&nbsp;    __1.2.3.- Generate them randomly (not recomended)__ : This is the simplest way, you only need to provide the input <code>keysList</code> which should have all the variables of the model or at least all the variables considered to be fixed during Local Search Phase. Often this won't be very efficient since there will be many variables here, so the sampling and saving process will take much longer than expected.<br>
-&nbsp;&nbsp; __1.3.- Define the Lazy Constraints aggregation__: 
+
+&nbsp;&nbsp;&nbsp;&nbsp;    __1.2.4.- Build them through a variable cluster (recomended for not too large instances)__ : This way of generating instances consists of a cluster based on "connected" variables, this means that variables will be grouped according to the amount of constraints they share. To do this, an affinity matrix is constructed, assigning to each pair of variables an "affinity" which is the number of common constraints. Afterwards, a spectral clustering is performed with this matrix, based on the number of clusters given by the user. Finally each variable is set free in each neighborhood.<br>
+
+&nbsp;&nbsp;&nbsp;&nbsp;    __1.2.4.- Generate them randomly (not recomended)__ : This is the simplest way, you only need to provide the input <code>keysList</code> which should have all the variables of the model or at least all the variables considered to be fixed during Local Search Phase. Often this won't be very efficient since there will be many variables here, so the sampling and saving process will take much longer than expected.<br>
+&nbsp;&nbsp; __1.3.- Define the Lazy Constraints aggregation__
 
 In this section, we explain how you can add constraints while branch and cut method is executing. To do this, it is necessary to define a **separation function**, which as input receives a dictionary with the values (and as keys the string with the name of each variable) of the current solution and as output returns a list with the Cut objects that are to be added. This cut objects internally are added as lazy constraints.
 
