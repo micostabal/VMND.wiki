@@ -1,6 +1,11 @@
 The following diagram explains the way the principal Gurobi Callback function was programmed:
 
-![VMND Callback Diagram](Diagrams/VMNDCallback.png)
+<div align="center">
+<img src=Diagrams/VMNDCallback.png >
+<p>VMNDCallback</p>
+</div>
+
+
 
 The Local Search procedure has a diagram of its own as well:
 
