@@ -56,10 +56,10 @@ This module contains the Neighborhood class, which handles the changes and notif
   * <code>highest</code>: Highest possible neighborhood number.
   * <code>depth</code>: Current depth of the local search phase.
   * <code>keysList</code>: List containing the model variable's names.
-  * <code>neighborhoods</code>: Dictionary containing neighborhoods, parametrizations and each of its fixed varaibles. Description of the instance neighborhoods, parametrizations and fixed varaibles. This argument can be passed as the <code>outerNeighborhood</code> parameter.
+  * <code>neighborhoods</code>: Dictionary containing neighborhoods, parameterizations and each of its fixed varaibles. Description of the instance neighborhoods, parameterizations and fixed varaibles. This argument can be passed as the <code>outerNeighborhood</code> parameter.
 
 <br>
-The <code>neighborhoods</code> attribute requires an additional explanation (see example below). Each of the keys of this dictionary are the neighborhood numbers, they need to be consecutive integers, otherwise an error occurs. In each of the values of this dictionary there is another dictionary, containing as keys the parametrizations of each of the neighborhoods. Notice that in the example below, the keys of the parametrizations need not to be integers (in the second neighborhood the keys are are tuples), it suffices to be hashable. The value asociated to each parametrization is supposed to be a list of strings, each one representing the varaible that is fixed in each parametrization. 
+The <code>neighborhoods</code> attribute requires an additional explanation (see example below). Each of the keys of this dictionary are the neighborhood numbers, they need to be consecutive integers, otherwise an error occurs. In each of the values of this dictionary there is another dictionary, containing as keys the parameterizations of each of the neighborhoods. Notice that in the example below, the keys of the parameterizations need not to be integers (in the second neighborhood the keys are are tuples), it suffices to be hashable. The value asociated to each parameterization is supposed to be a list of strings, each one representing the varaible that is fixed in each parameterization. 
 
 
 ```
