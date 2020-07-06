@@ -1,7 +1,7 @@
 
 ## <code>Instance</code> Class 
-The abstract class <code>Instance</code> provides a template for a proper execution of the __VMND__ heuristic for a type of problem. All these methods are already implemented for this instances (except for __VRP__ whichs the two last are in process of completion).
-  * <code>\_\_init\_\_</code> : Constructor, can require a path if it created from a txt file, usually with the help some other (parsing) function. The attributes of the instance must have instance features, as the number of vehicles, number of nodes or retailers, number of periods, among others.
+The abstract class <code>Instance</code> provides a template for a proper execution of the __VMND__ heuristic for a type of problem. All these methods are already implemented for this instances.
+  * <code>\_\_init\_\_</code> : Constructor, can require a path if it is created from a txt (or .dat) file, usually with the help some other (parsing) function. The attributes of the instance must have instance features, as the number of vehicles, number of nodes or retailers, number of periods, among others.
   * <code>createInstance</code> : Returns a gurobipy <code>Model()</code> with the instance already loaded.
   * <code>exportMPS</code> : Requires a path to write the .mps model.
   * <code>genNeighborhoods</code> : Returns a <code>Neighborhoods</code> object with all its features already loaded.

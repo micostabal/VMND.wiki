@@ -15,7 +15,6 @@ This module contains the class <code>Cut</code> and a few other functions involv
 
 ### Cut Class: Handles lazy constraint passing.
 
-
 **Attributes**
   * nonzero: Describes the nonzero coefficients that exist in a lazy constraint added by user. It should be a dictionary whose keys are the model variables defined in the .mps file and the values are the nonzero coefficients from the constraint.
   * sense: can de '<=' or '==' or '>='.
@@ -38,7 +37,13 @@ The following functions are used to generate lazy constraints to the problems in
 
 ## Functions
 
-Not an important module. The first function is <code>powerset</code> which generates a list of all subsets contained in a sequence, was previously used as an option to generate all posible cuts. The rest of the functions are <code>transformKey</code>, <code>IRPCStransformKey</code>, <code>keyOpVRP</code>, <code>keyOpTSP</code>, which transform the string keys of each problem to a tuple consisting of the the variable name (<code>y</code>, <code>x</code> or <code>z</code>) and the subindexes as integers.
+The first important function in this module is <code>powerset</code> which generates a list of all subsets contained in a sequence, was previously used as an option to generate all posible cuts.
+
+There are as well plenty of functions that transform the keys of the dictionary of variales into tuples in order to identify the subindexes and add cuts. Some of this functions are <code>transformKey</code>, <code>IRPCStransformKey</code>, <code>keyOpVRP</code>, <code>keyOpTSP</code>, which transform the string keys of each problem to a tuple consisting of the the variable name (<code>y</code>, <code>x</code> or <code>z</code>) and the subindexes as integers.
+
+Finally, there are some functionas that get the varaibles and constraints from a gurobipy model. This functions are the generators <code>get_expr_coos</code>, <code>get_matrix_coos</code>, <code>get_expr_coos_new</code>, <code>get_matrix_coos_new</code>. The function <code>VisualizeNonZeros</code> Generates a matplotlib plot that visualizes the nonzero elements of the matrix.
+
+The most important function is <code>genClusterNeighborhoods</code>, which uses <code>genAffinityMatrix</code>. This function is used to compute the labels of the variables when created from the constraint-variable cluster.
 
 ## Main
 
@@ -57,6 +62,11 @@ This module contains the Neighborhood class, which handles the changes and notif
   * <code>depth</code>: Current depth of the local search phase.
   * <code>keysList</code>: List containing the model variable's names.
   * <code>neighborhoods</code>: Dictionary containing neighborhoods, parameterizations and each of its fixed varaibles. Description of the instance neighborhoods, parameterizations and fixed varaibles. This argument can be passed as the <code>outerNeighborhood</code> parameter.
+  * <code>useFunction</code>: Indicates if a function will be used to determine when a variable is fixed.
+  * <code>funNeighborhoods</code>: The function used to determine when a varaibles is fixed in Local Search. This will only be used if the parameter <code>useFunction</code> is True.
+
+
+As it is described in User's Guide, neighborhoods can be given by the user, created or set randomly.
 
 <br>
 The <code>neighborhoods</code> attribute requires an additional explanation (see example below). Each of the keys of this dictionary are the neighborhood numbers, they need to be consecutive integers, otherwise an error occurs. In each of the values of this dictionary there is another dictionary, containing as keys the parameterizations of each of the neighborhoods. Notice that in the example below, the keys of the parameterizations need not to be integers (in the second neighborhood the keys are are tuples), it suffices to be hashable. The value asociated to each parameterization is supposed to be a list of strings, each one representing the varaible that is fixed in each parameterization. 
@@ -106,14 +116,9 @@ This module is still being constructed, it has a <code>unittest</code> for the c
 This module contains the implementations of the heuristic. The termination *proc* indicates this is a *procedural* version of this code. Another OOP version was also developed and a proper comparison of the execution times will soon be made in order to discard a significant worse version.
 
   * <code>checkVariables</code>: Internal usage. Checks whether all variables in the neighborhoods belong to the loaded mps model.
-  * <code>SubtourElimCallback</code>: This is a classic Gurobi subtour elimination Callback. This version includes the separation procedure given by the user through the lazy constraint function. The solver function uses this very callback if set for.
-  * <code>VMNDCallback</code>: As every valid Gurobi Callback, the arguments of this function are <code>model</code> and <code>where</code>. This callback can be divided into 5 <code>if</code> sentences:
-    * If we find ourselves in a MIPSOL: Add new Lazy Constraints if detected. And also update parameters in case a first integer solution is found.
-    * Otherwise if the Callback event is MIPNODE and we have found an improved solution through the local search procedure, we set the solution as a heuristic.
-    * If the time already spent of B&C is less than the maximum set by the <code>alpha</code> parameter and a new incumbent solution is found, some parameters are changed in order to restrict B&C time.
-    * If B&C time is already over, local search is performed, several parameters are updated and B&C resumes with the possibly improved solution.
-    * Finally, the program checks for lazy constraint violations and adds them again.
-  * <code>localSearch</code>: The input of this function is a gurobipy. <code>Model()</code> object. It modifies internally the attributes of the model accoriding to the result of the local search problems. The local search model is loaded from the .mps file and the lazy constraints are added inmediatly. Afterwards, the variables are fixed iteratively by adding constraints to each variable. Finally, the improved solutions if found are stored in an internal parameter of the model.
+  * <code>SubtourElimCallback</code>: This is a classic Gurobi subtour elimination Callback. This version includes the separation procedure given by the user through the lazy constraint function. The solver function uses this callback if set for.
+  * <code>VMNDCallback</code>: As every valid Gurobi Callback, the arguments of this function are <code>model</code> and <code>where</code>. A very detailed explanation of this function can be found on the section Diagrams.
+  * <code>localSearch</code>: The input of this function is a gurobipy. <code>Model()</code> object. It modifies internally the attributes of the model accoriding to the result of the local search problems. The local search model is loaded from the .mps file and the lazy constraints are added inmediatly. Afterwards, the variables are fixed iteratively by adding constraints to each variable. Finally, the improved solutions if found are stored in an internal parameter of the model. A very detailed explanation of this procedure can be found on the Diagrams section.
   * <code>solver</code>: It executes the heuristic for a given input model in mps format, its neighborhoods and the separation function. The inputs are the followiing:
 
     * <code>path</code> : The path where the mps model is located.
@@ -124,11 +129,9 @@ This module contains the implementations of the heuristic. The termination *proc
     * <code>funTest</code> : A function used to corroborate that output valriables meet the expecteed results, in most cases to check subtour errors.
     * <code>callback</code> : The heuristic which is to be used. For VMND heuristic use 'vmnd'. For any other input string pure B&C will be used. 
     * <code>verbose</code> : If true, prints in console the local search and branch and cut log.
+    * <code>minBCTime</code> : A float indicating the minimum amount of time that should be spent on Branch and Cut on each iteration of VMND.
+    * <code>timeLimitSeconds</code> : A float indicating the time limit executing the model. If this is not desired, this input should be <code>None</code>.
 
   * <code>creator</code>: Loads model from given path.
-  * <code>runSeveral</code>: This function is used to run several Archetti et al. instances writing a log in VMNDresults.txt.
+  * <code>runSeveral</code>: This function is used to run several IRPCS instances writing a log in VMNDresults.txt.
   * <code>compareGaps</code>: This function is not yet ready. Its purpose is to plot and save the perfomance (MIPGap vs time) of both pure B&C and VMND.
-
-## Visualizations
-
-Not available yet, but in the Instance module there are implementations for each particular instance.
