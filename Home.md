@@ -4,7 +4,7 @@ Text goes here.
 
 <div align="center">
 <img src=Diagrams/diag2017.png >
-<p>VMNDCallback diagram</p>
+<p>Explanation Diagram</p>
 </div>
 
 End of image new paragraph.
