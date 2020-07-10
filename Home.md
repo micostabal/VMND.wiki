@@ -8,18 +8,24 @@ The Local Search Phase works by searching solutions in a set of neighborhoods N.
 * One possible neighborhood can be that one associated to the different routes of this problem. A valid parameterization in this neighborhood can be (1, 2) which corresponds to the route of the first vehicle in the second period. So if we have K vhicles and H periods, this neighborhood shall contain K * H different parameterizations.
 * Another possible neighborhood can be the different periods of this instance. In this case, we have as many parameterizations as periods (1, ..., K).
 
-
+According to this definition, neighborhoods and its parameterizations  are to be explored cyclically and in order. As it is shown in __Explanation Diagram__, Local Search Phase is commenced with an initial solution and then explores the first neighborhood, from the first to the last parameterization, searching for an improvement of the MIP incumbent (or a better improvement in case it finds one in a previous parameterization). Instead of solving until optimality the model in each parameterization, the solver is instructed to stop as soon as it finds an improvement. Finally, if a new solution is found, it is given to the Branch and Bound tree as a heuristic solution.
 
 <div align="center">
 <img src=Diagrams/Explanation.PNG >
 <p>Explanation Diagram</p>
 </div>
 
-End of image new paragraph.
+If no improvement is found in the first neighborhood, the Local Search Phase begins exploring the second neighborhood and so on until the last one. If every single neighborhood is exhausted, the Branch and Cut procedure carries on with the same solution. The time set for Branch and Cut is set as alpha (a parameter given by the user) times the time spent on Local Search in case a new solution is found, otherwise time is not restriced and the algorithm performs Branch and Cut until a new incumbent is found.
 
 ## Instalation
 
+This library was developed in __Python 3.7__ with __Gurobi 8.1__ as solver.
+
 ## Features
+
+This repository contains an implementation of the VMND heuristic in the module __VMNDproc.py__. The neighborhoods and its parameterizations can be created automatically from the model (randomly or by more sophisticated techniques) or declared by the user. Also, as many routing problems need the aggregation of Lazy Constraints (typically subtour elimination) as well, this procedure can be embedded into the Branch and Cut procedure through a user defined separation function.
+
+Finally, some routing and standard problems were implemented.
 
 ## Contact us!
 
