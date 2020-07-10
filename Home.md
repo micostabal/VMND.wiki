@@ -3,7 +3,7 @@
 Text goes here.
 
 <div align="center">
-<img src=Diagrams/diag2017.png >
+<img src=Diagrams/diag2017.PNG >
 <p>Explanation Diagram</p>
 </div>
 
