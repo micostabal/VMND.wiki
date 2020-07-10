@@ -17,9 +17,20 @@ According to this definition, neighborhoods and its parameterizations  are to be
 
 If no improvement is found in the first neighborhood, the Local Search Phase begins exploring the second neighborhood and so on until the last one. If every single neighborhood is exhausted, the Branch and Cut procedure carries on with the same solution. The time set for Branch and Cut is set as alpha (a parameter given by the user) times the time spent on Local Search in case a new solution is found, otherwise time is not restriced and the algorithm performs Branch and Cut until a new incumbent is found.
 
-## Instalation
+## Installation
 
-This library was developed in __Python 3.7__ with __Gurobi 8.1__ as solver.
+This library was developed in __Python 3.7__ with __Gurobi 8.1__ as solver. The Gurobi license must be set and <code>gurobipy</code> must be installed with <code>anaconda</code>. The following packages are needed as well:
+
+* __conda 4.8.3 py37_0__
+* __matplotlib                         3.1.0__
+* __networkx                           2.3__
+* __numpy                              1.16.4__
+* __pytest                             5.0.1__
+* __scikit-learn                       0.21.2__
+* __sklearn                            0.0__
+* __scipy                            1.2.1__
+
+
 
 ## Features
 
