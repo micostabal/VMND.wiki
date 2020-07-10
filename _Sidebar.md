@@ -6,6 +6,6 @@
 
 ### Documentation
 
-(Modules)[Documentation.md]
+(Modules)[Documentation]
 
 ### Instances
