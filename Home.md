@@ -36,7 +36,7 @@ This library was developed in __Python 3.7__ with __Gurobi 8.1__ as solver. The 
 
 This repository contains an implementation of the VMND heuristic in the module __VMNDproc.py__. The neighborhoods and its parameterizations can be created automatically from the model (randomly or by more sophisticated techniques) or declared by the user. Also, as many routing problems need the aggregation of Lazy Constraints (typically subtour elimination) as well, this procedure can be embedded into the Branch and Cut procedure through a user defined separation function.
 
-Finally, some instances from the [OR Brescia Instance Compilation](http://or-brescia.unibs.it/instances). Some routing and one scheduling problems were implemented:
+Finally, some instances from the [OR Brescia Instance Compilation](http://or-brescia.unibs.it/instances) were implemented as Gurobi models, such as:
 * VRP
 * MVRP
 * IRPCS
