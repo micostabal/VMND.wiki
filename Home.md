@@ -2,7 +2,7 @@
 
 VMND is a hybrid algorithm for solving MIP which combines iteratively Branch and Cut with Local Search. This technique was proposed by [Larrain et al 2017](https://dl.acm.org/doi/10.1016/j.cor.2017.03.010) and has significantly outperformed benchmark solutions from Branch and Cut algorithms.
 
-As it was said before, this metaheuristic works by alternating phases of local search and branch and cut. The first step of this algorithm consists of finding an initial feasable solution (regarding integrality), then the algorithm enters into the Local Search Phase. The local search is performed by fixing a considerable amount of strategically chosen variables of the model and solving it. In case this new solution improves the current objective function, this solution is given to the Branch and Bound tree, as a heuristic. The branch and Cut is executed until a new improved solution is found, which will be given as input to the local search phase again.
+As it was said before, this metaheuristic works by alternating phases of local search and branch and cut. The first step of this algorithm consists of finding an initial feasable solution (regarding integrality), then the algorithm enters into the Local Search Phase. The local search is performed by fixing a some strategically chosen variables of the model and solving it. In case this new solution improves the current objective function, this solution is given to the Branch and Bound tree, as a heuristic. The branch and Cut is executed until a new improved solution is found, which will be given as input to the local search phase again.
 
 The Local Search Phase works by searching solutions in a set of neighborhoods N. This neighborhoods set can be defined as the solutions reachable by applying an operator F into a solution X. These neighborhoods are to be sorted from the smallest to the largest. Each neighborhood n, has associated to it a set of valid parameterizations 1, ..., p_{n}, which correspond to the amount of different ways it is possible to alter the original solution by means of this operator. For example, let's consider a multiperiod, multivehicle routing problem:
 * One possible neighborhood can be that one associated to the different routes of this problem. A valid parameterization in this neighborhood can be (1, 2) which corresponds to the route of the first vehicle in the second period. So if we have K vhicles and H periods, this neighborhood shall contain K * H different parameterizations.
@@ -36,9 +36,26 @@ This library was developed in __Python 3.7__ with __Gurobi 8.1__ as solver. The 
 
 This repository contains an implementation of the VMND heuristic in the module __VMNDproc.py__. The neighborhoods and its parameterizations can be created automatically from the model (randomly or by more sophisticated techniques) or declared by the user. Also, as many routing problems need the aggregation of Lazy Constraints (typically subtour elimination) as well, this procedure can be embedded into the Branch and Cut procedure through a user defined separation function.
 
-Finally, some routing and standard problems were implemented.
+Finally, some instances from the [OR Brescia Instance Compilation](http://or-brescia.unibs.it/instances). Some routing and one scheduling problems were implemented:
+* VRP
+* MVRP
+* IRPCS
+* IRP
+* OISCR
+
+A more detailed description of each problem can be found in [User's Guide](User's-Guide.md).
 
 ## Contact us!
 
-### Citing us
+In case anything unusual occurs or you want to comment something, feel free to raise an issue or email me at __micostabal "at" uc "dot" cl__.
 
+### Citing this Repository
+You can use the following Bibtex __misc__ reference:
+```
+@misc{lia_corrales_2015_15991,
+    author       = {Martín Costabal, Homero Larrain},
+    title        = {{VMND}},
+    version      = {1.0},
+    url          = {https://github.com/micostabal/VMND}
+    }
+```
