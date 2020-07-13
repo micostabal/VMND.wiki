@@ -16,6 +16,6 @@ Still being constructed
 
 [Modules](Documentation)
 
-[A detailed Diagram of the callback VMND](Diagram)
+[A detailed Diagram of the callback VMND](Diagrams)
 
 ### Instances
