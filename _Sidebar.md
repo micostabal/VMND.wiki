@@ -6,13 +6,13 @@
 
 ### User's Guide
 
-[Guide](User's-Guide)
+[Step by Step Functionality Guide](User's-Guide)
 
 ### A Code Example
 
 [A MVRPD Example](MVRPDExample)
 
-[Example with Arbitrary Model](ArbitraryModelExmaple)
+[Example with an Arbitrary MIP](ArbitraryModelExmaple)
 
 ### Documentation
 
