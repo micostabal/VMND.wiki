@@ -20,10 +20,19 @@ In this article two neighborhoods are implemented, namely the period neighborhoo
 <p>Neighborhood definition for the implemented VMND algorithm for the MVRPD.</p>
 </div>
 
-Also, the K-Vicinities can be seen for k = 3, which freezes the x variables for the vertex inside the three nearest neighbors of i_{p}.
+Also, the K-Vicinities can be seen for k = 3, which freezes the x variables which have at least one vertex inside the three nearest neighbors of i_{p} (V_{3}(i_{p}) with light blue). Let's recall that according to this implementation the parameterizations of the second neighborhood are asociated to each of the vertices, for which the set V_{k}(i_{p}) is calculated.
+
+## Boilerplate code, Imports and the creation of the file
+
+To start with, we will asume we are located inside the Instances foolder (the file __MVRPDExample__ will be contain all this code as well), otherwise, the paths of the imports shall
+be modified relatively.
+
 
 ## Creation of the MPS File
+
+As we can read in the user's guide, the first step to solve an instance is to have the model in a mps format. To do this we have already entered the module .
 
 ## Creation on the Neighborhoods
 
 ## Executing the VMND Heuristic
+
