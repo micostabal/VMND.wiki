@@ -79,7 +79,29 @@ def funNbhs(varName, depth, param):
 ```
 Here it can be seen how the function retrieves the variable's name or prefix "y" with the number from 0 to 99 like the elements of <code>keysList</code>. We can also observe how in the first neighborhood and first parameterization the first 50 "y" variables are fixed and in the second parameterization the second 50 variables are fixed.
 
-&nbsp;&nbsp;&nbsp;&nbsp;    __1.2.2.- Import them from a .txt file__: The Neighborhood's format page of the documentation contains the detailed information regarding how this txt file should be constructed. The function <code>importNeighborhoods</code> receives a path and returns the neighborhoods object contained in that path.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;    __1.2.2.- Import them from a .txt file__: The function <code>importNeighborhoods</code> receives a path and returns the neighborhoods object contained in the .txt file of that path.<br>
+
+The Neighborhoods file format must have the following structure (and be a .txt file).
+<br>
+First Line: (string) Name of the neighborhood, without spaces.
+<br>
+Second Line: (integer) Lowest neighborhood number (number denoted as nl).
+<br>
+Third Line: (integer) Highest neighborhood number (number denoted as nh).
+<br>
+The following lines describe the i-th (from i = nl, ..., nh) neighborhood and follow this structure.
+<br>
+i: (integer) the number of the i-th neighborhood.
+<br>
+ni: (integer) the number of parametrizations of the i-th neighborhood.
+<br>
+The following 2 * ni lines follow this structure:
+ * name_i_j: (integer or string) Name or integer describing the j-th parametrization of the i-th neighborhood.
+ * fixed_i_j: (string) Names of the fixed variables separated by a space of the j-th parametrization of the i-th neighborhood.
+
+
+
+
 
 &nbsp;&nbsp;&nbsp;&nbsp;    __1.2.4.- Build them through a variable cluster__ :  (recomended for not too large instances, mps below 15000kb) This way of generating instances consists of a cluster based on "connected" variables, this means that variables will be grouped according to the amount of constraints they share. To do this, an affinity matrix is constructed, assigning to each pair of variables an "affinity" which is the number of common constraints. Afterwards, a spectral clustering is performed with this matrix, based on the number of clusters given by the user. Finally each variable is set free in each neighborhood. To efficiently do this, the function <code>varClusterFromMPS</code> was created and must be imported from __Neighborhood__ module. This function requires three arguments, <code>path</code> which is the path towards the mps file, an integer <code>numClu</code> which represents the amount of cluster variables and <code>varFilter</code> which is a function whose input is the name of a varaible (a string) and returns a boolean, which determines if that variable is inside the list <code>keysList</code> described above. The purpose of the last function is to reduce the size of the key varaibles to those that determine the result of the model and make faster the clustering process.
 <br>
