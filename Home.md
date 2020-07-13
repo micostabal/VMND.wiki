@@ -43,7 +43,7 @@ Finally, some instances from the [OR Brescia Instance Compilation](http://or-bre
 * IRP
 * OISCR
 
-A more detailed description of each problem can be found in [User's Guide](User's-Guide.md).
+A more detailed description of each problem can be found in [User's Guide](User's-Guide).
 
 ## Contact us!
 
