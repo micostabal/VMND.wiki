@@ -12,7 +12,7 @@
 
 [A MVRPD Example](MVRPDExample)
 
-[Example with an Arbitrary MIP](ArbitraryModelExmaple)
+[Example with an Arbitrary MIP](ArbitraryModelExample)
 
 ### Documentation
 

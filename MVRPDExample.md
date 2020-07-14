@@ -24,15 +24,124 @@ Also, the K-Vicinities can be seen for k = 3, which freezes the x variables whic
 
 ## Boilerplate code, Imports and the creation of the file
 
-To start with, we will asume we are located inside the Instances foolder (the file __MVRPDExample__ will be contain all this code as well), otherwise, the paths of the imports shall
-be modified relatively.
+To start with, we will asume we are located inside the Instances foolder (the file __MVRPDExample__ will be contain all this code as well), otherwise, the paths of the imports shall be modified relatively.
 
+```
+import sys
+import os
+sys.path.append(os.path.pardir)
+from sklearn.neighbors import NearestNeighbors
+from MVRPD import MVRPD
+from Neighborhood import Neighborhoods
+from VMNDproc import solver
+```
+
+Notice that all these imports are not always necessary, since we are using <code>sklearn</code> only for computing the k-nearest neighbors and <code>MVRPD</code> only for:
+* Loading the instance, defining the model, constraints and objective function.
+*  exporting the guroby model as a mps instance to the MIPLIB folder.
 
 ## Creation of the MPS File
 
-As we can read in the user's guide, the first step to solve an instance is to have the model in a mps format. To do this we have already entered the module .
+As we can read in the user's guide, the first step to solve an instance is to have the model in a mps format. To do this we have already programmed in the module __MVRPD__ methods for this. As we can see in the code down below, the instance is loaded and written as mps in the MIPLIB folder with the <code>self.exportMPS()</code> method. 
+
+```
+inst1 = MVRPD( os.path.join( 'MVRPDInstances' , 'ajs5n25_h_3.dat' ) )
+inst1.exportMPS()
+path = inst1.pathMPS
+```
+Finally we save the path into a string varaible.
+
+ Of course, if you wish to solve another instance or model, the code works just the same!
 
 ## Creation on the Neighborhoods
 
-## Executing the VMND Heuristic
+In order to calculate the second neighborhood, it is necessary to compute the k-nearest neighbors of each vertex from the network. To do this, we use the <code>NearestNeighbors</code> method from __sklearn__. These indices are stored inside the <code>indices</code> variable.
+```
+X = inst1.positions
+nbrs = NearestNeighbors(n_neighbors=20, algorithm='ball_tree').fit(X)
+indices = nbrs.kneighbors(X)[1]
+```
 
+The function to be used is declared (to know more about this function look at the --User's guide--). The important thing about this function is that accepts the parameters associated to the variable's name, the current neighborhood and current parameterization. In this case, it separates the variable's name into its prefix and the indexes and stores these components into the list <code>elements</code>. From this information, the function infers the period and the nodes associated to the variable and will return <code>True</code> if this varaible is to be fixed.
+
+```
+def fNbhs(varName, depth, param):
+    elements = varName.split('_')
+
+    if len(elements) < 4:
+        return False
+    else:
+        tl = int(elements[3])
+        il = int(elements[1])
+        jl = int(elements[2])
+
+        if depth == 1:
+            return tl != param
+        elif depth == 2:
+            return il not in indices[param] and jl not in indices[param]
+        else:
+            print('Error 23 Nbhds Function!! ')
+            return 0
+    return True
+```
+Another necessary parameter when we are using functional neighborhoods is <code>outerNeighborhoods</code>. In this case, each value of the keys of the dictionary are tuples which contain the names of the parameterizations. In this case they are defined by comprehension.
+```
+outer = {
+    1 : tuple([ tf for tf in range(1, inst1.H + 1) ]),
+    2 : tuple([ i for i in range(1, inst1.V + 1) ])
+}
+```
+The list of "keys" or names of varaibles that will be fixed is as well necessary. We should recall here that is it not necessary to put the name of all variables but only those which play a role in Local Search. In the case of MVRPD, these varaibles are the routing variables.
+```
+klist = ['x_{}_{}_{}'.format( i, j, t )
+    for t in range(1, inst1.H  + 1) for i in range(inst1.V + 1) for j in range(inst1.V + 1) if i != j]
+```
+Finally, the neighborhoods are declared:
+```
+functionNeighborhoods =  Neighborhoods(
+    lowest = 1,
+    highest = 2,
+    keysList= klist,
+    randomSet=False,
+    outerNeighborhoods=outer,
+    funNeighborhoods= fNbhs,
+    useFunction=True)
+```
+
+## Executing the VMND Heuristic
+Once we declare successfully the neighborhoods, we just have to invoke the solver method. In this case we don't need lazy constraints, <code>alpha</code> is set to 1 and the time limit are 300 seconds.
+
+```
+modelOutput = solver(
+    path = path,
+    addlazy = False,
+    funlazy= None,
+    importNeighborhoods= True,
+    importedNeighborhoods= functionNeighborhoods,
+    funTest= inst1.genTestFunction(),
+    alpha = 1,
+    callback = 'vmnd',
+    verbose = True,
+    minBCTime = 0,
+    timeLimitSeconds= 300
+)
+```
+
+The test function <code>inst1.genTestFunction()</code> is used to check subtour feasability of the final solution, in general this is not a necessary parameter (and could be <code>None</code>), but since it is already implemented in the class <code>MVRPPD</code> we put it here.
+
+## Other Features
+
+Of course, all the previous code is already implemented in the class <code>MVRPD</code> with many more features, so you can do the same as before just by invoking the <code>self.run()</code> method.
+
+```
+inst1.run(
+    outImportedNeighborhoods='function',
+    writeResult=False,
+    outVerbose=True,
+    outCallback = 'vmnd'
+)
+```
+After running the heuristic with the previous method, the results can be visualized with the following method:
+```
+inst1.visualizeRes()
+```
