@@ -47,7 +47,7 @@ outerNbhs = {
     i : (0, ) for i in range(1, 6)
 }
 ```
-The final argument of the <code>Neighborhoods</code> parameterization is the function to be used. In this case we defined 5 neighborhoods, with only one parameterization each. We can see in this function how the variable <code>num</code> stores the number of the varaible (the name without the prefix <code>'C'</code> as an integer) and the if/else sentences return True if the varaible is be fixed.
+The final argument of the <code>Neighborhoods</code> parameterization is the function to be used. In this case we defined 5 neighborhoods, with only one parameterization each. We can see in this function how the variable <code>num</code> stores the number of the varaible (the name without the prefix <code>'C'</code> as an integer) and the if/else sentences return True if the variable is to be fixed.
 ```
 def funNbhs(varName, depth, param):
     num = int(varName.lstrip('C'))
@@ -71,8 +71,9 @@ def funNbhs(varName, depth, param):
         print('Error, this name does not exist!')
         return 0
 ```
+In this case, as we see in the upper pice of code, the first neighborhood fixes all but the first 500 variables, the second neighborhood all but the second 500 variables and so on, until the fifth, which fixes all but the last 298 variables. In general, larger MIP neighborhoods should be put at the end, but since this is just an example, it suffices to define them just like that.
 
-
+Finally, the <code>Neighborhoods</code> instance is built, with all the parameters involving __Functional Neighborhoods__.
 
 ```
 nbhs = Neighborhoods(
@@ -85,8 +86,10 @@ nbhs = Neighborhoods(
     funNeighborhoods= funNbhs
 ```
 
-### Neighborhoods created by the user: Functional Neighborhoods
+### Neighborhoods created by the user: Physical Neighborhoods
+A much simpler, but slower approach is making __Physical Neighborhoods__, which store for each depth and parameterization all the variables that will be fixed there.
 
+In this case, all this information goes to the <code>outerNeighborhoods</code> parameter, as in this case it is a dictionary of dicitionaries. As we can see in the example down below, the first key is the depth and the second is the name of the parameterization. The value of the las dictionary is a tuple or a list of all the variables that remain fixed in that state. In the following piece of code the previous computed <code>klist</code> is filtered in each neighborhood / parameterization.
 ```
 outerNbhs = {
     1 : {
@@ -106,8 +109,7 @@ outerNbhs = {
     }
 }
 ```
-
-
+Finally, the <code>Neighborhoods</code> object is created, this time only using the <code>outerNeighborhoods</code> parameter, since we are using __Physical Neighborhoods__. Of course, there must also be a match between that input, <code>lowest</code> and <code>highest</code>.
 ```
 nbhs = Neighborhoods(
     lowest = 1,
@@ -118,13 +120,11 @@ nbhs = Neighborhoods(
     useFunction=False,
     funNeighborhoods= None
 )
-
 ```
-
 
 ## Executing the VMND Heuristic
 
-
+At this point, we have all the requirements needed to solve this mps model with the VMND Heuristic. To do this, we just invoke the <code>solver</code> function from __VMNDproc.py__ with the parameters we want.
 ```
 solver(
     path,
