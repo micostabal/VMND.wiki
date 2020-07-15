@@ -1,4 +1,5 @@
-# Modules:
+Modules
+=======
 
 ## Connected Components(ConComp)
 This module contains three functions:
@@ -12,8 +13,6 @@ There are a few examples of their usage in the __init__.
 ## Cuts
 This module contains the class <code>Cut</code> and a few other functions involving Lazy constraint creation.
 <br>
-
-### Cut Class: Handles lazy constraint passing.
 
 **Attributes**
   * nonzero: Describes the nonzero coefficients that exist in a lazy constraint added by user. It should be a dictionary whose keys are the model variables defined in the .mps file and the values are the nonzero coefficients from the constraint.
@@ -50,18 +49,20 @@ The most important function is <code>genClusterNeighborhoods</code>, which uses 
 Contains just an example of the usage of the VMND heuristic on an IRP instance. To successfully run this module, instances of IRP must be loaded from [OS Brescia](http://or-brescia.unibs.it/instances) IRP instance library and put in the folder DATFiles, since the format of those files is .dat .
 
 ## Neighborhoods
-This module contains the Neighborhood class, which handles the changes and notifications, import and export of local depth searches.
+This module contains the Neighborhood class, which handles the changes and notifications, import and export of local depth searches (depth and neighborhood are synonyms and these words are used interchangeably).
 <br>
 
 ### Neighborhood Class: 
 
 
 **Attributes**
-  * <code>lowest</code>: Lowest possible neighborhood number.
-  * <code>highest</code>: Highest possible neighborhood number.
-  * <code>depth</code>: Current depth of the local search phase.
-  * <code>keysList</code>: List containing the model variable's names.
-  * <code>neighborhoods</code>: Dictionary containing neighborhoods, parameterizations and each of its fixed varaibles. Description of the instance neighborhoods, parameterizations and fixed varaibles. This argument can be passed as the <code>outerNeighborhood</code> parameter.
+  * <code>lowest</code>: (integer) Lowest possible neighborhood number.
+  * <code>highest</code>: (integer) Highest possible neighborhood number.
+  * <code>depth</code>: (integer) Current depth of the local search phase.
+  * <code>keysList</code>:(list of strings) List containing the model variable's names.
+  * <code>neighborhoods</code>:  Description of the instance neighborhoods, parameterizations and fixed variables. Given by the input <code>outerNeighborhoods</code>. Can be either:
+    * A dictionary of dictionaries whose keys are the integers associated to each depth and the values are other dictionaries whose keys are the names of the parameterizations and its values are lists or tuples containing the names of the variables fixed in that state. This type of input is used for __Physical Neighborhoods__.
+    * A dictionary whose keys are the integers associated to each depth and the values are lists or tuples containing the names of the parameterizations. This type of input is used for __Functional Neighborhoods__.
   * <code>useFunction</code>: Indicates if a function will be used to determine when a variable is fixed.
   * <code>funNeighborhoods</code>: The function used to determine when a varaibles is fixed in Local Search. This will only be used if the parameter <code>useFunction</code> is True.
 
@@ -117,8 +118,8 @@ This module contains the implementations of the heuristic. The termination *proc
 
   * <code>checkVariables</code>: Internal usage. Checks whether all variables in the neighborhoods belong to the loaded mps model.
   * <code>SubtourElimCallback</code>: This is a classic Gurobi subtour elimination Callback. This version includes the separation procedure given by the user through the lazy constraint function. The solver function uses this callback if set for.
-  * <code>VMNDCallback</code>: As every valid Gurobi Callback, the arguments of this function are <code>model</code> and <code>where</code>. A very detailed explanation of this function can be found on the section Diagrams.
-  * <code>localSearch</code>: The input of this function is a gurobipy. <code>Model()</code> object. It modifies internally the attributes of the model accoriding to the result of the local search problems. The local search model is loaded from the .mps file and the lazy constraints are added inmediatly. Afterwards, the variables are fixed iteratively by adding constraints to each variable. Finally, the improved solutions if found are stored in an internal parameter of the model. A very detailed explanation of this procedure can be found on the Diagrams section.
+  * <code>VMNDCallback</code>: As every valid Gurobi Callback, the arguments of this function are <code>model</code> and <code>where</code>. A very detailed explanation of this function can be found on the section [A detailed Diagram of the callback VMND](Diagrams).
+  * <code>localSearch</code>: The input of this function is a gurobipy. <code>Model()</code> object. It modifies internally the attributes of the model accoriding to the result of the local search problems. The local search model is loaded from the .mps file and the lazy constraints are added inmediatly. Afterwards, the variables are fixed iteratively by adding constraints to each variable. Finally, the improved solutions if found are stored in an internal parameter of the model. A very detailed explanation of this function can be found on the section [A detailed Diagram of the callback VMND](Diagrams).
   * <code>solver</code>: It executes the heuristic for a given input model in mps format, its neighborhoods and the separation function. The inputs are the followiing:
 
     * <code>path</code> : The path where the mps model is located.
@@ -133,5 +134,5 @@ This module contains the implementations of the heuristic. The termination *proc
     * <code>timeLimitSeconds</code> : A float indicating the time limit executing the model. If this is not desired, this input should be <code>None</code>.
 
   * <code>creator</code>: Loads model from given path.
-  * <code>runSeveral</code>: This function is used to run several IRPCS instances writing a log in VMNDresults.txt.
+  
   * <code>compareGaps</code>: This function is not yet ready. Its purpose is to plot and save the perfomance (MIPGap vs time) of both pure B&C and VMND.
