@@ -5,7 +5,7 @@ The main purpose of this library is to provide an implementation of the VMND (Va
 To succesfully run this heuristic you only need three inputs:
   1. Write the model in .mps format (gurobi does this easily).
   2. Define the variables to be fixed in each of the neighborhoods.
-  3. (optional) Define a separation function (lazy constraint aggregation function).
+  3. (**optional**) Define a separation function (lazy constraint aggregation function).
   
 
 <br>
@@ -17,23 +17,23 @@ Steps:
 1.- __Define Inputs__:
 
 &nbsp;&nbsp; __1.1. Define Initial Model__:
-First you need to define a Gurobipy Model() instance, with all the variables, constraints and objective function except for those constriants which should be added as lazy.
+First you need to define a Gurobipy Model() instance, with all the variables, constraints and objective function except for those constraints which should be added as lazy.
 It is very important to define each model variable with a good name because in order to add lazy constraints and to declare neighborhoods you will access the variables through them. It is recomended to have a list with all variable names of the model.
 Once you define the model, you can use the gurobipy function <code>model.write(path)</code> to create a .mps file with it.
 
 &nbsp;&nbsp;__1.2.-Define Neighborhoods__
 
-Local search is done by fixing some variables to their last MIP incumbent value. To correctly handle this process the Neighborhood class was created, it handles the saving of the current depth, changes in it, importing neighborhoods, exporting them and generating them. There are four ways to declare neighborhoods for a current model.
+Local search is done by fixing some variables to their last MIP incumbent value. To correctly handle this process the Neighborhood class was created, it handles the changes of them, their architecture and all the important basic functionality.
 
 &nbsp;&nbsp;&nbsp;&nbsp; __1.2.1. Manually Generate them(recomended)__: Generating one's neighborhoods can be done in two very different ways, depending on the control we have on the model's variables and names. It can happen that just with knowing what is the name of the variable it can be determined whether it is fixed or not in a certain depth/parameterization, for example the variables often have a prexix and subindexes and this usually enough to know this. If that is not the case we just can enumerate extensively all variables that stay fixed in a certain depth/parameterization for each of this cases. For the first case we use __Functional Nighborhoods__ and for the second case __Physical Neighborhoods__. This second approach can be memory and resource consuming and that can impact negatively the performance of local search, so it is used only when we don't have control or information on the prefixes or indexes of variables.
 
-The first way of setting neighborhoods, was the __Functional Neighborhoods__ consists of declaring a function that, given the name of the variable, the depth and parameterization, determines by a boolean output() whether that variable stays fixed. For this, three inputs shall be needed. First, a list (or tuple) of the most important variables is needed, these are, all the variables that will be fixed in some parameterization of some neighborhood. The point of this list is declaring a significant set of variables, not all of them, as in many routing and integer problems it suffices to fix a relatively small amount of variables to fix the entire solution. An example of this list is the following:
+The first way of setting neighborhoods, is the __Functional Neighborhoods__ and it consists on declaring a function that, given the name of the variable, the depth and parameterization, determines by a boolean output whether that variable stays fixed. For this, three inputs shall be needed. First, a list (or tuple) of the (names as strings) most important variables is needed, these are, all the variables that will be fixed in some parameterization of some neighborhood. The point of this list is declaring a significant set of variables, not all of them, as in many routing and integer problems it suffices to fix a relatively small amount of variables to fix the entire solution. An example of this list is the following:
 ```
 keysList = ('y_0', 'y_1', 'y_2', ..., 'y_99')
 ```
 Also, the architecture of the neighborhoods and parameterizations is also to be provided, this time through the <code>outerNeighborhoods</code> input (see this on the documentation of the class). The value of the dictionary of the neighborhoods is not another dictionary (as in the case of __Physical Neighborhoods__), but a tuple or list containing the parameterizations of each neighborhood (as it is defined in the example down below):
 ```
-outer2Example = {
+outer1Example = {
 1: {
     (1, 2)
 },
@@ -42,7 +42,7 @@ outer2Example = {
    }
 }
 ```
-Finally the argument <code>useFunction</code> must be set true and the function must be provided. This function (an example <code>funNbhs</code> can be seen below) has three arguments: <code>varName</code>, <code>depth</code> and <code>param</code>, these are: the variable name, the current neighborhood and the parameterization respectively. The output of this function is a boolean (which fixes the variable in (depth, param) if is <code>True</code>). The following python code shows an example on how to build this function:
+Finally the argument <code>useFunction</code> must be set true and the function must be provided. This function (an example <code>funNbhs</code> can be seen below) has three arguments: <code>varName</code>, <code>depth</code> and <code>param</code>, these are: the variable's name, the current neighborhood and the parameterization respectively. The output of this function is a boolean (which fixes the variable in (depth, param) if is <code>True</code>). The following python code shows an example on how to build this function:
 ```
 def funNbhs(varName, depth, param):
     prefix, number = varName.split('_')
@@ -63,10 +63,23 @@ def funNbhs(varName, depth, param):
 ```
 Here it can be seen how the function retrieves the variable's name or prefix "y" with the number from 0 to 99 like the elements of <code>keysList</code>. We can also observe how in the first neighborhood and first parameterization the first 50 "y" variables are fixed and in the second parameterization the second 50 variables are fixed.
 
-Now, the second way, the __Physical Neighborhoods__, consists of generating an instance of Neighborhoods, where the parameter "outerNeighborhoods" has to follow this structure (see the following python code):
+Finally, once you gather all these parameters, you shall declare the neighborhood object with __Functional Neighborhoods__ like this:
+```
+nbhs =  Neighborhoods(
+    lowest = 1,
+    highest = 2,
+    keysList = klist,
+    randomSet = False,
+    outerNeighborhoods = outer2Example,
+    funNeighborhoods = funNbhs,
+    useFunction = True
+)
+```
+
+Now, the second way, the __Physical Neighborhoods__, consists as well of generating an instance of Neighborhoods, this time the only input needed is "outerNeighborhoods" has to follow this structure (see the following python code):
 
 ```
-outer1Example = {
+outer2Example = {
 1: {
     1 : ['var1', 'var2', 'var3'],
     2 : ['var4', 'var5', 'var6']
@@ -78,7 +91,20 @@ outer1Example = {
 }
 ```
 
-Here we can see two neighborhoods(numbered from 1 to 2), which must be denoted always as consecutive integers (if there is one missing an error will occur). Also, in each of these neighborhoods we shall find another dictionary whose keys are the neighborhood's parameterizations and whose values are a list of the variable names fixed in that parameterization. As we explain in the Documentation, it suffices for a parameterizaion's name to be hashable (as we see integers 1, 2 and a tuples (0, 1) and (0, 2) ), it is not as strict as in case of the neighborhoods. Of course variable names are to be the same as in the .mps file (and be of string format). The solver is designed to foresee when neighborhood variables (or variables within <code>keysList</code>) do not belong to model's, that error will be notified and the execution won't start.
+Here we can see two neighborhoods(numbered from 1 to 2), which must be denoted always as consecutive integers (if there is one missing an error will occur). Also, in each of these neighborhoods we shall find another dictionary whose keys are the neighborhood's parameterizations and whose values are a list of the variable names fixed in that parameterization. As we explain in the Documentation, it suffices for a parameterizaion's name to be hashable (as we see integers 1, 2 and a tuples (0, 1) and (0, 2) ), it is not as strict as in case of the neighborhoods. Of course variable names are to be the same as in the mps file (and be of string format). The solver is designed to foresee when neighborhood variables (or variables within <code>keysList</code>) do not belong to model's, that error will be notified and the execution won't start.
+
+Finally, once you have ready the <code>outerNeighbrohoods</code>, you shall declare the neighborhood object with __Functional Neighborhoods__ like this:
+```
+nbhs =  Neighborhoods(
+    lowest = 1,
+    highest = 2,
+    keysList= None,
+    randomSet = False,
+    outerNeighborhoods = outer2Example,
+    funNeighborhoods= None,
+    useFunction = False
+)
+```
 
 &nbsp;&nbsp;&nbsp;&nbsp;    __1.2.2.- Import them from a .txt file__: The function <code>importNeighborhoods</code> receives a path and returns the neighborhoods object contained in the .txt file of that path.<br>
 
@@ -100,13 +126,27 @@ The following 2 * ni lines follow this structure:
  * name_i_j: (integer or string) Name or integer describing the j-th parametrization of the i-th neighborhood.
  * fixed_i_j: (string) Names of the fixed variables separated by a space of the j-th parametrization of the i-th neighborhood.
 
-&nbsp;&nbsp;&nbsp;&nbsp;    __1.2.4.- Build them through a variable cluster__ :  (recomended for not too large instances, mps below 15000kb) This way of generating instances consists of a cluster based on "connected" variables, this means that variables will be grouped according to the amount of constraints they share. To do this, an affinity matrix is constructed, assigning to each pair of variables an "affinity" which is the number of common constraints. Afterwards, a spectral clustering is performed with this matrix, based on the number of clusters given by the user. Finally each variable is set free in each neighborhood. To efficiently do this, the function <code>varClusterFromMPS</code> was created and must be imported from __Neighborhood__ module. This function requires three arguments, <code>path</code> which is the path towards the mps file, an integer <code>numClu</code> which represents the amount of cluster variables and <code>varFilter</code> which is a function whose input is the name of a variable (a string) and returns a boolean, which determines if that variable is inside the list <code>keysList</code> described above. The purpose of the last function is to reduce the size of the key variables to those that determine the result of the model and make faster the clustering process.
-<br>
+&nbsp;&nbsp;&nbsp;&nbsp;    __1.2.4.- Build them through a variable cluster__ :  (recomended for not too large instances when used in notebook, mps below 15000kb) This way of generating instances consists of a cluster based on "connected" variables, this means that variables will be grouped according to the amount of constraints they share. To do this, an affinity matrix is constructed, assigning to each pair of variables an "affinity" which is the number of common constraints. Afterwards, a spectral clustering is performed with this matrix, based on the number of clusters given by the user. Finally each variable is set free in each neighborhood. To efficiently do this, the function <code>varClusterFromMPS</code> was created and must be imported from __Neighborhood__ module. This function requires three arguments, <code>path</code> which is the path towards the mps file, an integer <code>numClu</code> which represents the amount of cluster variables and <code>varFilter</code> which is a function whose input is the name of a variable (a string) and returns a boolean, which determines if that variable is inside the list <code>keysList</code> described above. The purpose of the last function is to reduce the size of the key variables to those that determine the result of the model and make faster and lighter the clustering process.
+```
+nbhs = varCluster(path = 'my/path/file.mps', numClu = 10, varFilter = lambda x : x[0] == 'x')
+```
+In the previous example we can see tha tin this case, the <code>varFilter</code> function only considers names whose prefix is 'x'.
 
-&nbsp;&nbsp;&nbsp;&nbsp;    __1.2.5.- Generate them randomly (not recomended)__ : This is the simplest way, you only need to provide the input <code>keysList</code> which should have all the variables of the model or at least all the variables considered to be fixed during Local Search Phase. Often this won't be very efficient since there will be many variables here, so the sampling and saving process will take much longer than expected.<br>
-&nbsp;&nbsp; __1.3.- Define the Lazy Constraints aggregation__
+&nbsp;&nbsp;&nbsp;&nbsp;    __1.2.5.- Generate them randomly (not recomended)__ : This is the simplest way, you only need to provide the input <code>keysList</code> (the <code>klist</code> defined previously) and let the input <code>randomSet</code> to <True>True</code>, which should have all the variables of the model or at least all the variables considered to be fixed during Local Search Phase. Often this won't be very efficient since there will be many variables here, so the sampling and saving process will take much longer than expected.
+```
+nbhs =  Neighborhoods(
+    lowest = 1,
+    highest = 2,
+    keysList= klist,
+    randomSet = True,
+    outerNeighborhoods = None,
+    funNeighborhoods= None,
+    useFunction = False
+)
+```
+&nbsp;&nbsp; __1.3.- [**OPTIONAL**]Define the Lazy Constraints aggregation__
 
-In this section, we explain how you can add constraints while branch and cut method is executing. To do this, it is necessary to define a **separation function**, which as input receives a dictionary with the values (and as keys the string with the name of each variable) of the current solution and as output returns a list with the Cut objects that are to be added. This cut objects internally are added as lazy constraints.
+In this section, we explain how you can add constraints while branch and cut method is executing. To do this, it is necessary to define a **separation function**, which as input receives a dictionary with the values (and as keys the string with the name of each variable) of the current solution and as output returns a list with the Cut objects that are to be added. This cut objects internally are added as lazy constraints. A more concrete example os this separation function can be found in the __MVRPDExample.py__ module.
 
 These cut object that must be inside the output list of the separation function must contain three different attributes (see also the example below):
 <br>
@@ -131,7 +171,7 @@ MyCut = Cut(
 
 The execution of the VMND heuristic can be done only in certain places of the folder (In the folder __Instances__, in __Main.py__ or in __VMNDproc.py__) as long as you import correctly the **solver** function from the __VMNDproc.py__ file. To successfully run this procedure you must first set a few additional parameters:
   1. <code>path</code>: The path that leads to the .mps file described above.
-  2. <code>addLazy</code>: Boolean, indicated whether lazy constraints will be added during B&C.
+  2. <code>addLazy</code>: Boolean, indicates whether lazy constraints will be added during B&C.
   3. <code>funLazy</code>: The separation function described above. Only called if the previous argument <code>addLazy</code> is true.
   4. <code>importNeighborhoods</code>: Boolean, if false the neighborhoods will be randomly generated, otherwise the user must provide them.
   5. <code>importedNeighborhoods</code>: A __Neighborhoods__ object, if the <code>importNeighborhoods</code> is true it declares this argument as the neighborhoods used for local search.

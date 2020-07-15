@@ -18,8 +18,6 @@
 
 [Modules](Documentation)
 
-[A detailed Diagram of the callback VMND](Diagrams)
-
-### Instances
-
 [Instance Abstract Class](Instances)
+
+[A detailed Diagram of the callback VMND](Diagrams)
