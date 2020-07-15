@@ -44,10 +44,6 @@ Finally, there are some functionas that get the varaibles and constraints from a
 
 The most important function is <code>genClusterNeighborhoods</code>, which uses <code>genAffinityMatrix</code>. This function is used to compute the labels of the variables when created from the constraint-variable cluster.
 
-## Main
-
-Contains just an example of the usage of the VMND heuristic on an IRP instance. To successfully run this module, instances of IRP must be loaded from [OS Brescia](http://or-brescia.unibs.it/instances) IRP instance library and put in the folder DATFiles, since the format of those files is .dat .
-
 ## Neighborhoods
 This module contains the Neighborhood class, which handles the changes and notifications, import and export of local depth searches (depth and neighborhood are synonyms and these words are used interchangeably).
 <br>
