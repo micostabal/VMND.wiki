@@ -28,61 +28,42 @@ This module contains the class <code>Cut</code> and a few other functions involv
 
 The following functions are used to generate lazy constraints to the problems in the Instances folder.
 <br>
-1. <code>genSubTourLazy</code>: Returns a function that given a dictionary of the solution variables checks if satisfies the subtour elimination constraints of the routing variables. The inputs are the number <code>n</code> of nodes (or retailers), the number of periods <code>H</code> and the number of vehicles <code>K</code>. The arguments <code>mainStVarName</code> and <code>secondStVarName</code> are used to declarate the name that the subtour and visit variables have in the model (for example in IRPCS subtour variables are <code>x</code> and visit varaibles are <code>y</code>).
+1. <code>genSubTourLazy</code>: Returns a function that given a dictionary of the solution variables checks if satisfies the subtour elimination constraints of the routing variables. The inputs are the number <code>n</code> of nodes (or retailers), the number of periods <code>H</code> and the number of vehicles <code>K</code>. The arguments <code>mainStVarName</code> and <code>secondStVarName</code> are used to declarate the name that the subtour and visit variables have in the model (for example in IRPCS subtour variables are <code>x</code> and visit variables are <code>y</code>).
 
 2. <code>SubtourElim</code>: Is the classic Gurobi Callback function used to add Lazy Constraints.
 
-3. <code>getCheckSubtour</code>: Has the same arguments as <code>genSubTourLazy</code>, it checks for extra connected components and return True or False, printing existing subtour. The purpose of this function is checking.
+3. <code>getCheckSubtour</code>: Has the same arguments as <code>genSubTourLazy</code>, it checks for extra connected components and returns True or False, printing existing subtour. The purpose of this function is Testing.
 
 ## Functions
 
-The first important function in this module is <code>powerset</code> which generates a list of all subsets contained in a sequence, was previously used as an option to generate all posible cuts.
+The first important function in this module is <code>powerset</code> which generates a python generator of all subsets contained in a sequence, was previously used as an option to generate all posible cuts.
 
 There are as well plenty of functions that transform the keys of the dictionary of variales into tuples in order to identify the subindexes and add cuts. Some of this functions are <code>transformKey</code>, <code>IRPCStransformKey</code>, <code>keyOpVRP</code>, <code>keyOpTSP</code>, which transform the string keys of each problem to a tuple consisting of the the variable name (<code>y</code>, <code>x</code> or <code>z</code>) and the subindexes as integers.
 
-Finally, there are some functionas that get the varaibles and constraints from a gurobipy model. This functions are the generators <code>get_expr_coos</code>, <code>get_matrix_coos</code>, <code>get_expr_coos_new</code>, <code>get_matrix_coos_new</code>. The function <code>VisualizeNonZeros</code> Generates a matplotlib plot that visualizes the nonzero elements of the matrix.
+Finally, there are some functionas that get the variables and constraints from a gurobipy model. This functions are the generators <code>get_expr_coos</code>, <code>get_matrix_coos</code>, <code>get_expr_coos_new</code>, <code>get_matrix_coos_new</code>. The function <code>VisualizeNonZeros</code> Generates a matplotlib plot that visualizes the nonzero elements of the matrix.
 
 The most important function is <code>genClusterNeighborhoods</code>, which uses <code>genAffinityMatrix</code>. This function is used to compute the labels of the variables when created from the constraint-variable cluster.
 
 ## Neighborhoods
-This module contains the Neighborhood class, which handles the changes and notifications, import and export of local depth searches (depth and neighborhood are synonyms and these words are used interchangeably).
-<br>
-
+This module contains the Neighborhood class, which handles the changes, import, export and logging of local search depths (depth and neighborhood are synonyms and these words are used interchangeably).
 ### Neighborhood Class: 
 
 
 **Attributes**
   * <code>lowest</code>: (integer) Lowest possible neighborhood number.
   * <code>highest</code>: (integer) Highest possible neighborhood number.
-  * <code>depth</code>: (integer) Current depth of the local search phase.
+  * <code>depth</code>: (integer) Current depth  of the local search phase.
   * <code>keysList</code>:(list of strings) List containing the model variable's names.
-  * <code>neighborhoods</code>:  Description of the instance neighborhoods, parameterizations and fixed variables. Given by the input <code>outerNeighborhoods</code>. Can be either:
+  * <code>neighborhoods</code>:  Description of the instance neighborhoods, parameterizations and fixed variables. Given by the input <code>outerNeighborhoods</code>, which can be either:
     * A dictionary of dictionaries whose keys are the integers associated to each depth and the values are other dictionaries whose keys are the names of the parameterizations and its values are lists or tuples containing the names of the variables fixed in that state. This type of input is used for __Physical Neighborhoods__.
     * A dictionary whose keys are the integers associated to each depth and the values are lists or tuples containing the names of the parameterizations. This type of input is used for __Functional Neighborhoods__.
-  * <code>useFunction</code>: Indicates if a function will be used to determine when a variable is fixed.
-  * <code>funNeighborhoods</code>: The function used to determine when a varaibles is fixed in Local Search. This will only be used if the parameter <code>useFunction</code> is True.
+    
+    Each of the keys of this dictionary are the neighborhood numbers, they need to be consecutive integers, otherwise an error occurs. In each of the values of this dictionary there is another dictionary, containing as keys the parameterizations of each of the neighborhoods. The keys of the parameterizations need not to be integers, it suffices to be a hashable Python object (tuple, int, etc...). In the case of __Physical Neighborhoods__ the value asociated to each parameterization is supposed to be a list of strings, each one representing the variable that is fixed in each parameterization.
+  
+  * <code>useFunction</code>: Indicates if a function will be used to determine when a variable is fixed, i.e if you are using __Functional Neighborhoods__.
+  * <code>funNeighborhoods</code>: The function used to determine when a variables is fixed in Local Search. This will only be used if the parameter <code>useFunction</code> is true.
 
-
-As it is described in User's Guide, neighborhoods can be given by the user, created or set randomly.
-
-<br>
-The <code>neighborhoods</code> attribute requires an additional explanation (see example below). Each of the keys of this dictionary are the neighborhood numbers, they need to be consecutive integers, otherwise an error occurs. In each of the values of this dictionary there is another dictionary, containing as keys the parameterizations of each of the neighborhoods. Notice that in the example below, the keys of the parameterizations need not to be integers (in the second neighborhood the keys are are tuples), it suffices to be hashable. The value asociated to each parameterization is supposed to be a list of strings, each one representing the varaible that is fixed in each parameterization. 
-
-
-```
-outerExample = {
-1: {
-    1 : ['var1', 'var2', 'var3'],
-    2 : ['var4', 'var5', 'var6']
-},
-2: {
-    (0, 1) : ['var7', 'var8', 'var9'],
-    (1, 2) : ['var10', 'var11', 'var12']
-   }
-}
-```
-
-<br>
+As it is described in [the user's guide](User's-Guide.md), neighborhoods can be given by the user, created or set randomly and in this document you can find many examples to get acquainted with the methods.
 
 **Methods**
   * <code>depth</code> : getter and setter methods.
