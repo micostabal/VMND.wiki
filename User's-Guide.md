@@ -177,9 +177,14 @@ The execution of the VMND heuristic can be done only in certain places of the fo
 3.- __Analize and Visualize results__:
 
 Once executed, <code>solver</code> returns a Gurobipy solved <code>Model()</code> object. Since any analysis or visualization is case dependent, each case is individually implemented in the __Instances__ folder. In most of the cases a route visualization is made for every period and vehicle.
-  * __VRP__: Vehicle Routing Problem (capacitated). The routes of each truck can be visualized in a single matplotlib plot.
-  * __IRP__: Inventory Routing Problem (The formulation of [Archetti et al 2017](https://dl.acm.org/doi/10.5555/3215328.3215329)). Each plot represents a pair (vehicle, period).
-  * __IRPCS__ : Inventory Routing Problem with Stockouts and Cassettes (the instances of [Larrain et al. 2017](https://dl.acm.org/doi/10.1016/j.cor.2017.03.010)). Each plot represents a pair vehicle, period.
+  * __VRP__: The routes of each truck can be visualized in a single matplotlib plot.
+  * __IRP__: Each plot represents a pair (vehicle, period).
+  * __IRPCS__ : Each plot represents a pair vehicle, period.
   * __TSP__ : Traveling Salesman Problem. The routes can be seen through a matplotlib plot.
+  * __MVRPD__: The routes for each period can be visualized as a matplotlib plot. Also the method <code>analyzeRes</code> shows the costs associated with:
+    * Penalty
+    * Routing
+    * Inventory Holding.
+
 
 If this is not clear enough, email me! at micostabal@uc.cl
