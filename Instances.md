@@ -1,12 +1,12 @@
-As you have probably seen throughout this repository, several instances shave been implemented in the __Instances__ forlder. Also, in many of them we have provided some instances from the [OR Brescia Instance Compilation](http://or-brescia.unibs.it/instances). These are:
+As you have probably seen throughout this repository, several instances have been implemented in the __Instances__ folder. Also, in many of them we have provided some of its data files, which can be accessed from the [OR Brescia Instance Compilation](http://or-brescia.unibs.it/instances). These are:
   * __VRP__: The Capacitated Vehicle Routing Problem.
   * __IRP__: Inventory Routing Problem, the formulation and instances come from [Archetti et al 2017](https://dl.acm.org/doi/10.5555/3215328.3215329) .
   * __IRPCS__ : Inventory Routing Problem with Stockouts and Cassettes (the instances of [Larrain et al. 2017](https://dl.acm.org/doi/10.1016/j.cor.2017.03.010)).
-  * __TSP__ : Traveling Salesman Problem. This is an exception, since it was taken from the [gurobi Example's webpage](https://www.gurobi.com/documentation/9.0/examples/tsp_py.html).
-  * __MVRPD__: Multi-period vehicle routing problem with due dates. Based on [Larrain et al. 2019](https://www.researchgate.net/publication/333450328_Exact_solution_methods_for_the_multi-period_vehicle_routing_problem_with_due_dates)).
+  * __TSP__ : Traveling Salesman Problem. This is an exception, it was taken from the [gurobi Example's webpage](https://www.gurobi.com/documentation/9.0/examples/tsp_py.html).
+  * __MVRPD__: Multi-period vehicle routing problem with due dates. Formulation and instances from [Larrain et al. 2019](https://www.researchgate.net/publication/333450328_Exact_solution_methods_for_the_multi-period_vehicle_routing_problem_with_due_dates)).
   * __OISRC__ : The Optimal Interval Scheduling with Resource Constraints by [Angelelli](https://research.vu.nl/en/publications/optimal-interval-scheduling-with-a-resource-constraint).
 
- To implement this instances an abstract class was designed to cover the common needs and methods of all instances. A brief but thorough description of its methods can be found below.
+ To implement this instances, an abstract class was designed to cover the common needs and methods. A brief but thorough description of its methods can be found below.
 
 ## <code>Instance</code> Class 
 The abstract class <code>Instance</code> provides a template for a proper execution of the __VMND__ heuristic for a type of problem. All these methods are already implemented for this instances (there are a few exceptions, but they can all be properly loaded and executed).
