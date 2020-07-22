@@ -1,7 +1,5 @@
 In this page you will learn how the VMND Heuristic works and how to properly download this repository to apply it to your MIP of interest!
 
-1 &le 4
-
 ## ¿What is VMND?
 
 VMND is a hybrid algorithm for solving MIP which combines iteratively Branch and Cut with Local Search. This technique was proposed by [Larrain et al](https://dl.acm.org/doi/10.1016/j.cor.2017.03.010) in 2017 and has significantly outperformed benchmark solutions from other Branch and Cut algorithms.
