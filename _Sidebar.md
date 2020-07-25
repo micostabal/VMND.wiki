@@ -14,7 +14,7 @@
 
 [Arbitrary MIP](ArbitraryModelExample)
 
-[TSP and Subtour Elimination](ArbitraryModelExample)
+[TSP and Subtour Elimination](TSPExample.md)
 
 ### Documentation
 
