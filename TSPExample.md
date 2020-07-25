@@ -22,7 +22,7 @@ tspInst.exportMPS()
 
 pathTSPInst = tspInst.pathMPS
 ```
-Then, we generate the Neighborhoods through the varaible cluster as we have seen before in [the arbitrary MIP example](ArbitraryModelExample.md). Of course, we could have generated differently, in fact something very similar to the k nearest neighbors used in the [MVRPD example](MVRPDExample.md) is already implemented in the __TSP__ module.
+Then, we generate the Neighborhoods through the varaible cluster as we have seen before in [the arbitrary MIP example](ArbitraryModelExample.md). Of course, we could have generated differently, in fact something very similar to the k nearest neighbors used in the [MVRPD example](MVRPDExample) is already implemented in the __TSP__ module.
 ```
 nbhs = varClusterFromMPS(pathTSPInst, numClu = 5, varFilter = None)
 ```
