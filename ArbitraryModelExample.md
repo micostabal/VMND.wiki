@@ -1,9 +1,9 @@
 
-To give a much more arbitrary example, we will use [binkar10_1.mps](https://miplib.zib.de/instance_details_binkar10_1.html), and solve it with VMND with both user-given neighborhoods and automatically created neighborhoods. This code can be copy/pasted or can be found in the Instances folder __ArbitraryMIPExample.py__.
+To give a much more arbitrary example, we will use [binkar10_1.mps](https://miplib.zib.de/instance_details_binkar10_1.html), and solve it with VMND with both user-given neighborhoods and automatically created neighborhoods. This code can be copy/pasted or can be found in the Examples folder __ArbitraryMIPExample.py__.
 
 ## Boilerplate code and Imports
 
-As we saw in the previous example, we will asume we are in the Instances folder (otherwise path should be modified relatively), and we must import the parent directory with the modules __VMNDproc__ and __Neighborhood__. Also, we need the functions <code>read</code> and the <code>Model</code> class from <code>gurobipy</code>.
+As we saw in the previous example, we will asume we are in the Examples folder (otherwise path should be modified relatively), and we must import the parent directory with the modules __VMNDproc__ and __Neighborhood__. Also, we need the functions <code>read</code> and the <code>Model</code> class from <code>gurobipy</code>.
 
 ```
 import sys

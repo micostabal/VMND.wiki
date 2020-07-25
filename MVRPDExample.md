@@ -24,14 +24,15 @@ Also, the K-Vicinities can be seen for k = 3, which freezes the x variables whic
 
 ## Boilerplate code, Imports and the creation of the file
 
-To start with, we will asume we are located inside the Instances foolder (the file __MVRPDExample__ will be contain all this code as well), otherwise, the paths of the imports shall be modified relatively.
+To start with, we will asume we are located inside the Examples folder (the file __MVRPDExample__ will be contain all this code as well), otherwise, the paths of the imports shall be modified relatively.
 
 ```
 import sys
 import os
 sys.path.append(os.path.pardir)
+sys.path.append( os.path.join(os.path.pardir, 'Instances'))
+import MVRPD as MVRPD
 from sklearn.neighbors import NearestNeighbors
-from MVRPD import MVRPD
 from Neighborhood import Neighborhoods
 from VMNDproc import solver
 ```
@@ -45,7 +46,7 @@ Notice that all these imports are not always necessary, since we are using <code
 As we can read in the user's guide, the first step to solve an instance is to have the model in a mps format. To do this we have already programmed in the module __MVRPD__ methods for this. As we can see in the code down below, the instance is loaded and written as mps in the MIPLIB folder with the <code>self.exportMPS()</code> method. 
 
 ```
-inst1 = MVRPD( os.path.join( 'MVRPDInstances' , 'ajs5n25_h_3.dat' ) )
+inst1 = MVRPD.MVRPD( os.path.join( 'MVRPDInstances' , 'ajs5n25_h_3.dat' ) )
 inst1.exportMPS()
 path = inst1.pathMPS
 ```

@@ -8,11 +8,13 @@
 
 [Step by Step Functionality Guide](User's-Guide)
 
-### A Code Example
+### Code Tutorials
 
-[A MVRPD Example](MVRPDExample)
+[MVRPD Example](MVRPDExample)
 
-[Example with an Arbitrary MIP](ArbitraryModelExample)
+[Arbitrary MIP](ArbitraryModelExample)
+
+[TSP and Subtour Elimination](ArbitraryModelExample)
 
 ### Documentation
 
