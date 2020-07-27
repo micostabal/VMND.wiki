@@ -90,9 +90,9 @@ solver(
 ```
 Needless to say, this separation function can be directly set from the module __TSP.py__ can be set straightforwardly set with the method <code>genLazy()</code>, as we can see in the code below:
 ```
-lorem ipsum
+tspInst.run()
 ```
-Also, a nice <code>matplotlib</code> visualization of the routes, based on the coordinates of the randomly generated points:
+As the seed is set, the objective function and solution are the same. Also, a nice <code>matplotlib</code> visualization of the routes, based on the coordinates of the randomly generated points:
 ```
-lorem ipsum
+tspInst.visualizeRes()
 ```
