@@ -45,6 +45,8 @@ Finally, some instances from the [OR Brescia Instance Compilation](http://or-bre
 * IRP
 * OISCR
 
+Furthermore, in the __Experiments Module__ several instances can be executed, with different neighborhood variants as well as pure Branch and Cut. This module is specially desiged for running in a cluster/AWS, see more about it in the [Experiments page](Experiments).
+
 A more detailed description of each problem can be found in [User's Guide](User's-Guide).
 
 ## Contact us!
