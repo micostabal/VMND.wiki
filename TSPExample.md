@@ -67,7 +67,7 @@ def sepFunctionTSP(solValues):
 ```
 Let's recall that the classic subtour elimination constraint:
 <div align="center">
-<img src=Diagrams/subtour.png >
+<img src=Diagrams/subtour.PNG >
 <p>Classic TSP Subtour Elimination Constraint</p>
 </div>
 can be seen in the code above, in which the coefficient is 1 for every variable associated to edges inside the subset. Also, the length of the list <code>subsets</code> is obviously the cardinality of the set.
