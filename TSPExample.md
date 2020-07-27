@@ -12,7 +12,7 @@ from VMNDproc import solver
 from Cuts import Cut
 from ConComp import getSubsets
 ```
-As we did in the [MVRPD example](MVRPDExample.md), we will skip all the coding of the model, and we will asume we have a mps file with the formulation of the TSP with all its constraints except those concerning the subtour elimination. The binary routing variables will have the names <code>'x_i_j'</code> (with i < j) which represent each unidirected edge (i, j).
+As we did in the [MVRPD example](MVRPDExample), we will skip all the coding of the model, and we will asume we have a mps file with the formulation of the TSP with all its constraints except those concerning the subtour elimination. The binary routing variables will have the names <code>'x_i_j'</code> (with i < j) which represent each unidirected edge (i, j).
 
 In the code below, we set the amount of nodes, we generate randomly (with fixed seed) a TSP instance and we export the generated mps file into the usual MIPLIB folder. Finally the path is saved into a string variable.
 ```
@@ -22,7 +22,7 @@ tspInst.exportMPS()
 
 pathTSPInst = tspInst.pathMPS
 ```
-Then, we generate the Neighborhoods through the varaible cluster as we have seen before in [the arbitrary MIP example](ArbitraryModelExample.md). Of course, we could have generated differently, in fact something very similar to the k nearest neighbors used in the [MVRPD example](MVRPDExample) is already implemented in the __TSP__ module.
+Then, we generate the Neighborhoods through the varaible cluster as we have seen before in [the arbitrary MIP example](ArbitraryModelExample). Of course, we could have generated differently, in fact something very similar to the k nearest neighbors used in the [MVRPD example](MVRPDExample) is already implemented in the __TSP__ module.
 ```
 nbhs = varClusterFromMPS(pathTSPInst, numClu = 5, varFilter = None)
 ```
