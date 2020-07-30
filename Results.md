@@ -1,6 +1,6 @@
 ## Some Results
 
-The following table shows some of the results obtained by the heuristic, running on a cluster of Intel E5-2470 processor, 8 Cores, 2.3 Ghz and 32Gb or RAM memory:
+The following table shows some of the results obtained by some of the heuristics, running on a cluster of Intel E5-2470 processor, 8 Cores, 2.3 Ghz and 32Gb or RAM memory:
 
 | Problem Type   | Instance   | Runtime(s)    | Heuristic     | MIPGAP(%)    |
 | :------------- | :----------: | -----------: | -----------: | -----------: |
