@@ -4,6 +4,9 @@ In this page, we explain the module __Experiments.py__ located in the __Instance
 
 ## Experiments
 
+The __Experiments__ (in the file __Experiments.py__ inside __Instances__ folder) class is intended for storing the several instances that are to be executed and other parameters, such as the time limit of each instance.
+
+To initialize an __Experiment__ requires a path towards a file containing the information of the data files (see the format below) and a time limit. Finally executing the method <code>runSeveral</code> all these instances are executed. The parameters of each instance can be modified inside the method.
 
 ## The Experiment Folder and Files
 
