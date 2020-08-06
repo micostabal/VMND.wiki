@@ -1,6 +1,6 @@
 ## Some Results
 
-The following table shows some of the results obtained by some of the heuristics, running on a cluster of Intel E5-2470 processor, 8 Cores, 2.3 Ghz and 32Gb or RAM memory:
+The following table shows some of the results obtained by some of the heuristics*, running on a cluster of Intel E5-2470 processor, 8 Cores, 2.3 Ghz and 32Gb or RAM memory:
 
 | Problem Type   | Instance   | Runtime(s)    | Heuristic     | MIPGAP(%)    |
 | :------------- | :----------: | -----------: | -----------: | -----------: |
@@ -29,3 +29,5 @@ The following table shows some of the results obtained by some of the heuristics
 |  OISRC | instance_20_2_200_1   | 7200.162 | pure B&C |0.1|
 |  OISRC | instance_20_4_190_1   | 7200.251 | cluster | 0.7 |
 |  OISRC | instance_20_4_190_1   | 7200.094 | pure B&C |0.7 |
+
+Here the heuristics used were cluster (the classic VMND heuristic with __functional__ neighborhoods, the __separated__ neighborhoods (in which the parameterizations in each neighborhood were separated into new neighborhoods with that parameterization only) and the variable __cluster__ explained in the User's guide as well as the pure B&C)
