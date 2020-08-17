@@ -85,9 +85,19 @@ Also this three functions help to build the <code>outerNeighborhoods</code> para
 
 Contains the function <code>loadMPS</code>, which accepts as input a string containing the path of the mps file. This function was required since some constraints or bounds can be modified to be used by Gurobi. For example, integer variables from the mps model that are bounded in [0, 1] are declared as GRB.BINARY in the gurobi model.
 
-## Test
+## Testing
 
-This module is still being constructed, it has a <code>unittest</code> for the correctness of subtour elimination of the IRP instance.
+This folder contains the file __Test.py__ and a Folder __Logs__ constaining **.testlog** files.
+
+### Test.py
+
+Module designed to check the execution of the heuristic and to output warnings and the succesfull neighborhood explorations.
+
+The file type **.testlog** was created to report the overall process (similar to Gurobi log, but way more succint), the automatic creation of this file can be enabled by setting the parameter __writeTestLog__ of the solver function (in __VMNDproc.py__ file). Once the execution of the heuristic is over, the file is saved in the __Logs__ folder and the testing can be performed. To run the test procedure the following command has to be executed from the windows CMD or anaconda prompt:
+```
+python Test.py testfile.testlog
+```
+of course, the file __testfile.testlog__ must be already in the folder.
 
 ## VMNDproc
 
@@ -109,6 +119,8 @@ This module contains the implementations of the heuristic. The termination *proc
     * <code>verbose</code> : If true, prints in console the local search and branch and cut log.
     * <code>minBCTime</code> : A float indicating the minimum amount of time that should be spent on Branch and Cut on each iteration of VMND.
     * <code>timeLimitSeconds</code> : A float indicating the time limit executing the model. If this is not desired, this input should be <code>None</code>.
+    * <code>writeTestLog</code> : A boolean which enables the creation of a __.testlog__ file, with a summary of the execution of the Heuristic. The summary can be processed by running the __Test.py__ file (in the __Testing__ folder). 
+    * <code>plotGapsTime</code> : A boolean that activates the storage of gaps and times every 5 seconds. A plot showing the evolution of the MIPGAP through time is shown at the end of the execution.
 
   * <code>creator</code>: Loads model from given path.
   
