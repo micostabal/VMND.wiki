@@ -8,7 +8,7 @@ sys.path.append(os.path.pardir)
 sys.path.append(os.path.join(os.path.pardir, 'Instances'))
 import TSP as TSP
 from Neighborhood import Neighborhoods, varClusterFromMPS
-from VMNDproc import solver
+from VMND import solver
 from Cuts import Cut
 from ConComp import getSubsets
 ```
@@ -70,9 +70,9 @@ Let's recall that the classic subtour elimination constraint:
 <img src=Diagrams/subtour.PNG >
 <p>Classic TSP Subtour Elimination Constraint</p>
 </div>
-can be seen in the code above, in which the coefficient is 1 for every variable associated to edges inside the subset. Also, the length of the list <code>subsets</code> is obviously the cardinality of the set.
+can be seen in the code above, in which the coefficient is 1 for every variable associated to edges inside the subset. Also, the length of the list <code>subsets</code> is obviously the cardinality of the set. For further information about the __Cut__ class see the [Modules](Documentation).
 
-Finally, we run the solver from module __VMNDproc.py__, this time the inputs <code>addlazy</code> needs to be <code>True</code> and the <code>funlazy</code> is set to the previously defined separation function:
+Finally, we run the solver from module __VMND.py__, this time the inputs <code>addlazy</code> needs to be <code>True</code> and the <code>funlazy</code> is set to the previously defined separation function:
 ```
 solver(
     pathTSPInst,

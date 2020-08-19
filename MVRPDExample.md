@@ -34,7 +34,7 @@ sys.path.append( os.path.join(os.path.pardir, 'Instances'))
 import MVRPD as MVRPD
 from sklearn.neighbors import NearestNeighbors
 from Neighborhood import Neighborhoods
-from VMNDproc import solver
+from VMND import solver
 ```
 
 Notice that all these imports are not always necessary, since we are using <code>sklearn</code> only for computing the k-nearest neighbors and <code>MVRPD</code> only for:

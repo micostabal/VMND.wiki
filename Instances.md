@@ -15,7 +15,7 @@ The abstract class <code>Instance</code> provides a template for a proper execut
   * <code>exportMPS</code> : Requires a path to write the .mps model.
   * <code>genNeighborhoods</code> : Returns a <code>Neighborhoods</code> object with all its features already loaded.
   * <code>genLazy</code> : Returns a separation function.
-  * <code>genTestFunction</code> : This method generates a function that tests the solutions given by the output model of the <code>run</code> method. Typically subtour, numerical of inventory errors.
-  * <code>run</code> : Makes sure the model is already written in .mps format and invokes the <code>solver</code> function from __VMNDproc.py__ , running the desired heuristic.
+  * <code>genTestFunction</code> : This method generates a function that tests the solutions given by the output model of the <code>run</code> method. Typically subtour or numerical.
+  * <code>run</code> : Makes sure the model is already written in .mps format and invokes the <code>solver</code> function from __VMND.py__ , running the desired heuristic.
   * <code>analyzeRes</code> : Expected to go after <code>run</code>, prints or saves the desired feature (instance dependent).
   * <code>visualizeRes</code> : Also instance dependent. It generates a __matplotlib__ <code>plot</code> with the desired output feature (see [User's Guide](User's-Guide.md)).

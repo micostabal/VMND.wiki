@@ -2,7 +2,7 @@
 
 The main purpose of this library is to provide an implementation of the VMND (Variable MIP neighborhood descent) according to the work of Larrain et al. 2017 to an arbitrary MIP instance. The combination between Local Search and Branch and Cut (B&C) is proven to be very powerful to reduce execution times.
 
-To succesfully run this heuristic you only need two inputs (one is optional):
+To succesfully run this heuristic you only need two inputs (one of the following is optional):
   1. Write the model in .mps format (gurobi does this easily).
   2. Define the variables to be fixed in each of the neighborhoods.
   3. (**optional**) Define a separation function (lazy constraint aggregation function).
@@ -16,7 +16,7 @@ Steps:
 1.- __Define Inputs__:
 
 &nbsp;&nbsp; __1.1. Define Initial Model__:
-First you need to define a Gurobipy Model() instance, with all the variables, constraints and objective function except for those constraints which should be added as lazy.
+Firstly it is necessary to define a Gurobipy Model() instance, with all the variables, constraints and objective function except for those constraints which should be added as lazy.
 It is very important to define each model variable with a good name because in order to add lazy constraints and to declare neighborhoods you will access the variables through them. It is recomended to have a list with all variable names of the model.
 Once you define the model, you can use the gurobipy function <code>model.write(path)</code> to create iys .mps files.
 
@@ -30,7 +30,7 @@ The first way of setting neighborhoods, is the __Functional Neighborhoods__ and 
 ```
 klist = ('y_0', 'y_1', 'y_2', ..., 'y_99')
 ```
-Also, the architecture of the neighborhoods and parameterizations is also to be provided, this time through the <code>outerNeighborhoods</code> input (see this on the documentation of the class). The value of the dictionary of the neighborhoods is not another dictionary (as in the case of __Physical Neighborhoods__), but a tuple or list containing the parameterizations of each neighborhood (as it is defined in the example down below):
+Also, the "architecture" of the neighborhoods and parameterizations is also to be provided, this time through the <code>outerNeighborhoods</code> input (see this on the documentation of the class). The value of the dictionary of the neighborhoods is not another dictionary (as in the case of __Physical Neighborhoods__), but a tuple or list containing the parameterizations of each neighborhood (as it is defined in the example down below):
 ```
 outer1Example = {
 1: {
@@ -113,10 +113,10 @@ The Neighborhoods file format must have the following structure (and be a .txt f
 * Third Line: (integer) Highest neighborhood number (number denoted as nh).
 * The following lines describe the i-th (from i = nl, ..., nh) neighborhood and follow this structure.
     * i: (integer) the number of the i-th neighborhood.
-    * ni: (integer) the number of parametrizations of the i-th neighborhood.
+    * ni: (integer) the number of parameterizations of the i-th neighborhood.
     * The following 2 * ni lines follow this structure:
-    * name_i_j: (integer or string) Name or integer describing the j-th parametrization of the i-th neighborhood.
-    * fixed_i_j: (string) Names of the fixed variables separated by a space of the j-th parametrization of the i-th neighborhood.
+    * name_i_j: (integer or string) Name or integer describing the j-th parameterization of the i-th neighborhood.
+    * fixed_i_j: (string) Names of the fixed variables separated by a space of the j-th parameterization of the i-th neighborhood.
 
 &nbsp;&nbsp;&nbsp;&nbsp;    __1.2.4.- Build them through a variable cluster__ :  (recomended for not too large instances when used in notebook, mps below 15000kb) This way of generating instances consists of a cluster based on "connected" variables, this means that variables will be grouped according to the amount of constraints they share. To do this, an affinity matrix is constructed, assigning to each pair of variables an "affinity" which is the number of common constraints. Afterwards, a [spectral clustering](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.SpectralClustering.html) is performed with this matrix, based on the number of clusters given by the user. Finally each variable is set free in each neighborhood depending on the label given by the spectral clustering. It was determined because of this that there is only one parameterization in each neighborhood. To efficiently do this, the function <code>varClusterFromMPS</code> was created and must be imported from __Neighborhood.py__ module. This function requires three arguments, <code>path</code> which is the path towards the mps file, an integer <code>numClu</code> which represents the amount of cluster variables and <code>varFilter</code> which is a function whose input is the name of a variable (a string) and returns a boolean, which determines if that variable is inside the list <code>keysList</code> described above. The purpose of the last function is to reduce the size of the key variables to those that determine the result of the model and make faster and lighter the clustering process.
 ```
@@ -161,7 +161,7 @@ MyCut = Cut(
 
 2.- __Ejecute Model__:
 
-The execution of the VMND heuristic can be done only in certain places of the folder (In the folder __Instances__, in __Main.py__ or in __VMNDproc.py__) as long as you import correctly the **solver** function from the __VMNDproc.py__ module. To successfully run this procedure you must first set a few additional parameters:
+The execution of the VMND heuristic can be done only in certain places of the folder (In the folder __Instances__, in __Main.py__ or in __VMND.py__) as long as you import correctly the **solver** function from the __VMND.py__ module. To successfully run this procedure you must first set a few additional parameters:
   1. <code>path</code>: The path that leads to the .mps file described above.
   2. <code>addLazy</code>: Boolean, indicates whether lazy constraints will be added during B&C.
   3. <code>funLazy</code>: The separation function described above. Only called if the previous argument <code>addLazy</code> is true.
@@ -173,6 +173,8 @@ The execution of the VMND heuristic can be done only in certain places of the fo
   9. <code>verbose</code>: True if you want to see detailed console log of the B&C and Local Search Phase.
   10. <code>minBCTime</code> : A float indicating the minimum amount of time that should be spent on Branch and Cut on each iteration of VMND.
   11. <code>timeLimitSeconds</code> : A float indicating the time limit executing the model. If this is not desired, <code>None</code> should be added.
+  12. <code>plotGapsTime</Code> : A boolean indicating that in each interval of 30 seconds the gaps and times will be saved. At the end of the execution, a plot of the gap's evolution is shown (a __matplotlib.pyplot__ plot).
+  13. <code>writeTestLog</code> : A boolean indicating whether it is desired to generate a testlog file for testing or warning purposes.
 
 3.- __Analize and Visualize results__:
 
@@ -185,6 +187,5 @@ Once executed, <code>solver</code> returns a Gurobipy solved <code>Model()</code
     * Penalty
     * Routing
     * Inventory Holding.
-
 
 If this is not clear enough, email me! at micostabal@uc.cl

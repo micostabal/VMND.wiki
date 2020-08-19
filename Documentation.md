@@ -93,16 +93,24 @@ This folder contains the file __Test.py__ and a Folder __Logs__ constaining **.t
 
 Module designed to check the execution of the heuristic and to output warnings and the succesfull neighborhood explorations.
 
-The file type **.testlog** was created to report the overall process (similar to Gurobi log, but way more succint), the automatic creation of this file can be enabled by setting the parameter __writeTestLog__ of the solver function (in __VMNDproc.py__ file). Once the execution of the heuristic is over, the file is saved in the __Logs__ folder and the testing can be performed. To run the test procedure the following command has to be executed from the windows CMD or anaconda prompt:
+The file type **.testlog** was created to report the overall process (similar to Gurobi log, but way more succint), the automatic creation of this file can be enabled by setting the parameter __writeTestLog__ of the solver function (in __VMND.py__ file). Once the execution of the heuristic is over, the file is saved in the __Logs__ folder and the testing can be performed. To run the test procedure the following command has to be executed from the windows CMD or anaconda prompt:
 ```
 python Test.py testfile.testlog
 ```
 of course, the file __testfile.testlog__ must be already in the folder.
 
-## VMNDproc
+### The Log Class
 
-This module contains the implementations of the heuristic. The termination *proc* indicates this is a *procedural* version of this code. Another OOP version was also developed and a proper comparison of the execution times will soon be made in order to discard a significant worse version.
+The log class is designed to process the __.testlog__ files, it has the followign methods:
+* <code>\_\_init\_\_</code>: It takes as parameter a string, which should be the path of the __.testlog__ file.
+* <code>run</code>: It processes the input file. A boolean parameter <code>printState</code> can enable a debug step-by-step console print.
+* <code>printResults</code>: Prints a summary of the general process: neighborhoods explored and number of succesfull explorations. Also prints warnings if something unexpected occurs.
 
+## VMND
+
+This module contains the implementations of the heuristic. The main funcins are: 
+  * <code>testLogUpdate</code>: Function taking as input two parameters, the path and the new Log (both strings). It writes the new Log into the file.
+  * <code>gapTimesPlot</code>: Takes as input the gaps times list (of tuples of floats), an attribute of the model instance (<code>model._gapsTimes</code>) and shows its matplotlib plot. 
   * <code>checkVariables</code>: Internal usage. Checks whether all variables in the neighborhoods belong to the loaded mps model.
   * <code>SubtourElimCallback</code>: This is a classic Gurobi subtour elimination Callback. This version includes the separation procedure given by the user through the lazy constraint function. The solver function uses this callback if set for.
   * <code>VMNDCallback</code>: As every valid Gurobi Callback, the arguments of this function are <code>model</code> and <code>where</code>. A very detailed explanation of this function can be found on the section [A detailed Diagram of the callback VMND](Diagrams).
