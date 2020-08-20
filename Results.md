@@ -13,9 +13,9 @@ The following table shows some of the results obtained by some of the heuristics
 | MVRPD | ajs1n100_l_6 | 14.80 | 6.41 |
 | MVRPD | ajs1n100_h_6 | 6.30 | 7.50 |
 | MVRPD | ajs4n100_l_6 | 11.10 | 2.20 |
-| OISRC | instance_20_2_200_1 | 1.01 | 1.01 |
-| OISRC | instance_20_4_190_1 | 1.00 | 0.70 |
-| OISRC | instance_20_2_200_1 | 1.01 | 1.01 |
-| OISRC | instance_15_2_170_1 | 0.20 | 0.30 |
+| OISRC | instance_20_2_200_1* | 1.01 | 1.01 |
+| OISRC | instance_20_4_190_1* | 1.00 | 0.70 |
+| OISRC | instance_20_2_200_1* | 1.01 | 1.01 |
+| OISRC | instance_15_2_170_1* | 0.20 | 0.30 |
 
 * (*)In this case, neighborhoods for the __VMND__ heuristic were generated automatically, this is, based on the Variable cluster described in the [User's Guide](User's-Guide).
