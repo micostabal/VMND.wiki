@@ -2,7 +2,7 @@
 
 The following table shows some of the results obtained by some of the heuristics (see the description below) in a 2 hour experiment, running on a cluster of Intel E5-2470 processor, 8 Cores, 2.3 Ghz and 32Gb or RAM memory:
 
-| Problem Type   | Instance   | B&C MIPGAP(%) | VMND MIPGAP |
+| Problem Type   | Instance   | B&C MIPGAP(%) | VMND MIPGAP(%) |
 | :------------- | :----------: | :----------: | -----------: |
 | IRPCS | inst1_55_3_6 | 4.10 | 0.60 |
 | IRPCS | inst2_55_3_6 | 0.90 | 0.20 |
